@@ -4,38 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FUN and Drive | 3D Party & Private Ride Service in Brno</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Space Grotesk, Outfit & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Outfit', 'Space Grotesk', 'sans-serif'],
-                        mono: ['Space Grotesk', 'monospace'],
-                    },
-                    colors: {
-                        obsidian: '#07070D',
-                        surface: '#0E0E1A',
-                        card: '#131324',
-                        neon: {
-                            magenta: '#FF007A',
-                            violet: '#7B2CBF',
-                            cyan: '#00F0FF',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <meta name="description" content="Private party rides and night-out transport in Brno. Classic Drop, Round-Trip and 5-hour VIP Party Charter for up to 4 passengers.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- Styles, fonts and icons are hosted on our own domain -->
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/lucide.min.js"></script>
 
     <style>
         body {
@@ -185,7 +158,6 @@
             <!-- Looping Background Video (Night Driving & City Lights) -->
             <video id="heroVideo" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-[1] opacity-55 mix-blend-screen">
                 <source src="https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_25fps.mp4" type="video/mp4">
-                <source src="https://cdn.pixabay.com/video/2020/05/25/40130-424930032_large.mp4" type="video/mp4">
             </video>
 
             <!-- Cinematic Gradient Overlays -->
@@ -217,7 +189,7 @@
 
                 <!-- Hero Subtitle -->
                 <p class="text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="heroDesc">
-                    No Bolt/Uber surge prices. Private weekend club pickups, 5-hour party charters, unlimited Brno stops, your Bluetooth music, plus complimentary Coke &amp; Chips on board.
+                    Private weekend club pickups with the price agreed before you ride. 5-hour party charters, custom stops around Brno, your Bluetooth music, plus Coke &amp; Chips included with the VIP Charter.
                 </p>
 
                 <!-- Hero CTAs -->
@@ -238,7 +210,7 @@
                         <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 text-neon-cyan flex items-center justify-center shrink-0">
                             <i data-lucide="clock" class="w-5 h-5"></i>
                         </div>
-                        <span class="text-xs sm:text-sm font-semibold text-gray-200" data-i18n="feat1">Guaranteed Pickup</span>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-200" data-i18n="feat1">Pre-Booked Pickup</span>
                     </div>
                     <div class="glass-panel rounded-2xl p-4 flex items-center gap-3 text-left border-white/10 hover:border-neon-magenta/50 transition-colors">
                         <div class="w-10 h-10 rounded-xl bg-neon-magenta/15 text-neon-magenta flex items-center justify-center shrink-0">
@@ -250,7 +222,7 @@
                         <div class="w-10 h-10 rounded-xl bg-neon-violet/25 text-purple-300 flex items-center justify-center shrink-0">
                             <i data-lucide="cup-soda" class="w-5 h-5"></i>
                         </div>
-                        <span class="text-xs sm:text-sm font-semibold text-gray-200" data-i18n="feat3">Coke &amp; Chips Included</span>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-200" data-i18n="feat3">Coke &amp; Chips with VIP</span>
                     </div>
                     <div class="glass-panel rounded-2xl p-4 flex items-center gap-3 text-left border-white/10 hover:border-neon-cyan/50 transition-colors">
                         <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 text-neon-cyan flex items-center justify-center shrink-0">
@@ -270,7 +242,7 @@
                 <div class="text-center max-w-2xl mx-auto mb-16">
                     <span class="inline-block text-xs font-mono font-bold uppercase tracking-[0.25em] text-neon-cyan mb-3" data-i18n="pkgEyebrow">Transparent Brno Rates</span>
                     <h2 class="font-display font-black text-4xl sm:text-5xl text-white mb-4" data-i18n="pkgTitle">Choose Your Party Ride</h2>
-                    <p class="text-gray-400 text-base sm:text-lg" data-i18n="pkgSubtitle">Fixed prices per car for up to 4 passengers. Split with friends and ride in style.</p>
+                    <p class="text-gray-400 text-base sm:text-lg" data-i18n="pkgSubtitle">Price ranges are per car for up to 4 passengers. We confirm your exact final price in writing before the ride.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
@@ -279,7 +251,7 @@
                     <div class="tilt-wrapper">
                         <div class="tilt-card h-full flex flex-col glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-neon-cyan/60 hover:shadow-[0_0_40px_rgba(0,240,255,0.2)]">
                             <div class="relative h-52 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Night city car ride" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" onerror="this.src='https://placehold.co/800x500/131324/00F0FF?text=Classic+Drop'">
+                                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Night city car ride" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" onerror="this.style.visibility='hidden'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent"></div>
                                 <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neon-cyan/50 text-neon-cyan text-xs font-bold uppercase tracking-wider backdrop-blur-md" data-i18n="pkg1Badge">One-Way</span>
                             </div>
@@ -292,7 +264,7 @@
                                         <span class="font-display font-black text-3xl text-white">500–600</span>
                                         <span class="text-neon-cyan font-bold">CZK</span>
                                     </div>
-                                    <p class="text-xs text-gray-400 mt-1" data-i18n="pkg1Per">Fixed rate per car (up to 4 guests)</p>
+                                    <p class="text-xs text-gray-400 mt-1" data-i18n="pkg1Per">Per car, up to 4 guests. Exact price confirmed before the ride</p>
                                 </div>
 
                                 <ul class="space-y-3 text-sm text-gray-300 mb-8 flex-grow">
@@ -310,7 +282,7 @@
                                     </li>
                                     <li class="flex items-start gap-2.5">
                                         <i data-lucide="check" class="w-4 h-4 text-neon-cyan shrink-0 mt-0.5"></i>
-                                        <span data-i18n="pkg1F4">Zero surge pricing guarantees</span>
+                                        <span data-i18n="pkg1F4">Price agreed before you ride</span>
                                     </li>
                                 </ul>
 
@@ -325,7 +297,7 @@
                     <div class="tilt-wrapper lg:-translate-y-4">
                         <div class="tilt-card relative h-full flex flex-col glass-panel rounded-3xl overflow-hidden border-2 border-neon-magenta shadow-[0_0_50px_rgba(255,0,122,0.3)] hover:shadow-[0_0_65px_rgba(255,0,122,0.5)]">
                             <div class="relative h-56 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="VIP Party Charter Nightlife" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" onerror="this.src='https://placehold.co/800x500/1a0826/FF007A?text=VIP+5H+Charter'">
+                                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="VIP Party Charter Nightlife" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" onerror="this.style.visibility='hidden'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-card via-card/25 to-transparent"></div>
                                 <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-gradient-to-r from-neon-magenta to-neon-violet text-white text-xs font-black uppercase tracking-wider shadow-lg" data-i18n="pkg3Badge">Most Popular</span>
                             </div>
@@ -338,7 +310,7 @@
                                         <span class="font-display font-black text-3xl sm:text-4xl text-white">2,500–3,200</span>
                                         <span class="text-neon-magenta font-bold">CZK</span>
                                     </div>
-                                    <p class="text-xs text-neon-cyan font-semibold mt-1" data-i18n="pkg3Per">Only ~625–800 CZK per person (group of 4)</p>
+                                    <p class="text-xs text-neon-cyan font-semibold mt-1" data-i18n="pkg3Per">~625–800 CZK per person (group of 4). Exact price confirmed before the ride</p>
                                 </div>
 
                                 <ul class="space-y-3 text-sm text-gray-200 mb-8 flex-grow">
@@ -371,7 +343,7 @@
                     <div class="tilt-wrapper">
                         <div class="tilt-card h-full flex flex-col glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-neon-violet/70 hover:shadow-[0_0_40px_rgba(123,44,191,0.3)]">
                             <div class="relative h-52 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80" alt="Friends Round-Trip Night Out" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" onerror="this.src='https://placehold.co/800x500/131324/B565FF?text=Round-Trip+Deal'">
+                                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80" alt="Friends Round-Trip Night Out" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" onerror="this.style.visibility='hidden'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent"></div>
                                 <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neon-violet/60 text-purple-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md" data-i18n="pkg2Badge">Go &amp; Back</span>
                             </div>
@@ -384,7 +356,7 @@
                                         <span class="font-display font-black text-3xl text-white">1,000–1,200</span>
                                         <span class="text-purple-400 font-bold">CZK</span>
                                     </div>
-                                    <p class="text-xs text-gray-400 mt-1" data-i18n="pkg2Per">Fixed round-trip rate per car</p>
+                                    <p class="text-xs text-gray-400 mt-1" data-i18n="pkg2Per">Per car, both ways. Exact price confirmed before the ride</p>
                                 </div>
 
                                 <ul class="space-y-3 text-sm text-gray-300 mb-8 flex-grow">
@@ -398,7 +370,7 @@
                                     </li>
                                     <li class="flex items-start gap-2.5">
                                         <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
-                                        <span data-i18n="pkg2F3">15 min free waiting guarantee</span>
+                                        <span data-i18n="pkg2F3">15 min free waiting</span>
                                     </li>
                                     <li class="flex items-start gap-2.5">
                                         <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
@@ -454,14 +426,14 @@
                 <!-- Tab Panel 1: Club Hopping -->
                 <div id="tabPanel-club" class="vibe-tab-panel grid grid-cols-1 md:grid-cols-2 gap-8 items-center glass-panel rounded-3xl p-6 sm:p-8 border border-neon-magenta/35">
                     <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-white/10">
-                        <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=900&q=80" alt="Brno club hopping" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x600/131324/FF007A?text=Club+Hopping'">
+                        <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=900&q=80" alt="Brno club hopping" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
                         <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-neon-magenta/80 text-white text-xs font-bold">Sono • Fléda • Two Faces</span>
                     </div>
                     <div class="space-y-4">
                         <span class="text-xs font-mono uppercase tracking-[0.2em] text-neon-cyan" data-i18n="tabClubEyebrow">Zero Waiting at 3 AM</span>
                         <h3 class="font-display font-black text-2xl sm:text-3xl text-white" data-i18n="tabClubTitle">Door-to-Door Club Hopping</h3>
-                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed" data-i18n="tabClubDesc">Move between Brno's hottest clubs without waiting in the cold or paying Bolt/Uber surge prices. Unlimited stops inside Brno with our 5-hour VIP Charter.</p>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed" data-i18n="tabClubDesc">Move between Brno's clubs without waiting in the cold, with the price agreed in advance. Unlimited stops inside Brno with our 5-hour VIP Charter (up to 50 km).</p>
                         <ul class="space-y-2 text-sm text-gray-200">
                             <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neon-magenta"></i><span data-i18n="tabClubF1">Direct drop-offs right outside club entrances</span></li>
                             <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neon-magenta"></i><span data-i18n="tabClubF2">Pre-party playlist ready via Bluetooth</span></li>
@@ -476,7 +448,7 @@
                 <!-- Tab Panel 2: Bachelor & Birthday -->
                 <div id="tabPanel-bachelor" class="vibe-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center glass-panel rounded-3xl p-6 sm:p-8 border border-neon-violet/45">
                     <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-white/10">
-                        <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=900&q=80" alt="Bachelor and Birthday Party" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x600/131324/B565FF?text=VIP+Celebration'">
+                        <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=900&q=80" alt="Bachelor and Birthday Party" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
                         <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-neon-violet/90 text-white text-xs font-bold">VIP Private Chauffeur</span>
                     </div>
@@ -498,7 +470,7 @@
                 <!-- Tab Panel 3: City Night Drive -->
                 <div id="tabPanel-drive" class="vibe-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center glass-panel rounded-3xl p-6 sm:p-8 border border-neon-cyan/40">
                     <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-white/10">
-                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Late-night city drive in Brno" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x600/131324/00F0FF?text=City+Night+Drive'">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Late-night city drive in Brno" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
                         <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-neon-cyan/80 text-obsidian text-xs font-black">Špilberk • Náměstí Svobody</span>
                     </div>
@@ -521,7 +493,7 @@
                 <div id="tabPanel-gallery" class="vibe-tab-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     <!-- Gallery Item 1 -->
                     <div class="group relative h-72 rounded-2xl overflow-hidden border border-white/10 hover:border-neon-magenta/60 transition-all">
-                        <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=80" alt="Brno clubbing vibe" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://placehold.co/600x700/131324/FF007A?text=Club+Vibes'">
+                        <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=80" alt="Brno clubbing vibe" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.visibility='hidden'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
                         <div class="absolute bottom-4 left-4 right-4">
                             <span class="text-xs font-mono text-neon-magenta uppercase tracking-wider" data-i18n="gal1Sub">Brno Center</span>
@@ -531,7 +503,7 @@
 
                     <!-- Gallery Item 2 -->
                     <div class="group relative h-72 rounded-2xl overflow-hidden border border-white/10 hover:border-neon-cyan/60 transition-all">
-                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Night cruising car" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://placehold.co/600x700/131324/00F0FF?text=Night+Cruising'">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Night cruising car" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.visibility='hidden'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
                         <div class="absolute bottom-4 left-4 right-4">
                             <span class="text-xs font-mono text-neon-cyan uppercase tracking-wider" data-i18n="gal2Sub">Private Ride</span>
@@ -541,7 +513,7 @@
 
                     <!-- Gallery Item 3 -->
                     <div class="group relative h-72 rounded-2xl overflow-hidden border border-white/10 hover:border-neon-violet/70 transition-all">
-                        <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=800&q=80" alt="VIP weekend party" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://placehold.co/600x700/131324/B565FF?text=VIP+Nights'">
+                        <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=800&q=80" alt="VIP weekend party" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.visibility='hidden'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
                         <div class="absolute bottom-4 left-4 right-4">
                             <span class="text-xs font-mono text-purple-300 uppercase tracking-wider" data-i18n="gal3Sub">5H Charter</span>
@@ -551,7 +523,7 @@
 
                     <!-- Gallery Item 4 -->
                     <div class="group relative h-72 rounded-2xl overflow-hidden border border-white/10 hover:border-neon-magenta/60 transition-all">
-                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Brno party atmosphere" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://placehold.co/600x700/131324/FF007A?text=DJ+Energy'">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Brno party atmosphere" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.visibility='hidden'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
                         <div class="absolute bottom-4 left-4 right-4">
                             <span class="text-xs font-mono text-neon-magenta uppercase tracking-wider" data-i18n="gal4Sub">Pre-Party</span>
@@ -568,7 +540,7 @@
                 <div class="text-center max-w-2xl mx-auto mb-14">
                     <span class="inline-block text-xs font-mono font-bold uppercase tracking-[0.25em] text-neon-cyan mb-3" data-i18n="addEyebrow">No Hidden Surprises</span>
                     <h2 class="font-display font-black text-4xl sm:text-5xl text-white mb-4" data-i18n="addTitle">Add-ons &amp; House Rules</h2>
-                    <p class="text-gray-400" data-i18n="addSubtitle">Customize your night with extra time, stops, or snacks—everything crystal clear up front.</p>
+                    <p class="text-gray-400" data-i18n="addSubtitle">Extra time, stops or snacks for your night. We confirm the exact price of any add-on before the ride.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -732,7 +704,7 @@
                                     </div>
                                     <div>
                                         <label for="custPassengers" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblPassengers">Passengers (1–4) *</label>
-                                        <input type="number" id="custPassengers" min="1" max="8" value="4" required class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-neon-cyan transition-colors">
+                                        <input type="number" id="custPassengers" min="1" max="4" value="4" required class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-neon-cyan transition-colors">
                                     </div>
                                 </div>
 
@@ -784,6 +756,8 @@
                                     <textarea id="custNotes" rows="3" data-i18n-ph="phNotes" placeholder="List any extra stops, friend pickups, or special requests..." class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-magenta transition-colors resize-none"></textarea>
                                 </div>
 
+                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n="formNotice">This is a non-binding request. Your ride is booked only after we confirm the final price in writing. We use your details to handle your request, see our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> and <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.</p>
+
                                 <!-- Direct Action Buttons -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                                     <button type="button" onclick="sendBooking('whatsapp')" class="w-full py-4 px-5 rounded-xl btn-neon-magenta text-white font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
@@ -813,15 +787,18 @@
 
     <!-- 7. Footer -->
     <footer class="bg-obsidian border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-            <div class="flex items-center gap-2.5">
-                <i data-lucide="car-front" class="w-4 h-4 text-neon-magenta"></i>
-                <span class="text-gray-300 font-semibold">FUN &amp; Drive</span>
-                <span>•</span>
-                <span data-i18n="footerLoc">Brno, Czech Republic</span>
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-start justify-between gap-6 text-sm text-gray-400">
+            <div class="space-y-1">
+                <p class="text-gray-200 font-semibold">FUN &amp; Drive</p>
+                <p>Shawn Ahamed, IČO: 30052459</p>
+                <p>Nové sady 988/2, Staré Brno, 602 00 Brno</p>
+                <p data-i18n="footerReg">Registered in the Czech Trade Licensing Register</p>
+                <p><a href="tel:+420733645003" class="hover:text-white">+420 733 645 003</a> · <a href="mailto:fun.drive.cz@gmail.com" class="hover:text-white">fun.drive.cz@gmail.com</a></p>
             </div>
-            <div>
-                &copy; <span id="yearSpan"></span> FUN and Drive. <span data-i18n="footerRights">All rights reserved.</span>
+            <div class="space-y-2 md:text-right pr-16 md:pr-20">
+                <p><a href="privacy.html?lang=en" data-legal="privacy.html" class="underline hover:text-white" data-i18n="linkPrivacy">Privacy &amp; Cookies</a></p>
+                <p><a href="terms.html?lang=en" data-legal="terms.html" class="underline hover:text-white" data-i18n="linkTerms">Terms &amp; Conditions</a></p>
+                <p>&copy; <span id="yearSpan"></span> FUN and Drive. <span data-i18n="footerRights">All rights reserved.</span></p>
             </div>
         </div>
     </footer>
@@ -851,36 +828,36 @@
                 navBook: "Book Ride",
                 heroBadge: "Brno Weekend Party & Private Ride Service",
                 heroTagline: "Turn Every Night Out Into a VIP Experience",
-                heroDesc: "No Bolt/Uber surge prices. Private weekend club pickups, 5-hour party charters, unlimited Brno stops, your Bluetooth music, plus complimentary Coke & Chips on board.",
+                heroDesc: "Private weekend club pickups with the price agreed before you ride. 5-hour party charters, custom stops around Brno, your Bluetooth music, plus Coke & Chips included with the VIP Charter.",
                 heroCtaPrimary: "Customize Your Plan",
                 heroCtaSecondary: "Explore 3D Packages",
-                feat1: "Guaranteed Pickup",
+                feat1: "Pre-Booked Pickup",
                 feat2: "Custom Extra Stops",
-                feat3: "Coke & Chips Included",
+                feat3: "Coke & Chips with VIP",
                 feat4: "Your Music Vibe",
                 pkgEyebrow: "Transparent Brno Rates",
                 pkgTitle: "Choose Your Party Ride",
-                pkgSubtitle: "Fixed prices per car for up to 4 passengers. Split with friends and ride in style.",
+                pkgSubtitle: "Price ranges are per car for up to 4 passengers. We confirm your exact final price in writing before the ride.",
                 pkg1Badge: "One-Way",
                 pkg1Name: "Classic Drop",
                 pkg1Desc: "Fast, reliable pickup or drop-off to any club or event inside Brno.",
-                pkg1Per: "Fixed rate per car (up to 4 guests)",
+                pkg1Per: "Per car, up to 4 guests. Exact price confirmed before the ride",
                 pkg1F1: "One-way up to 15 km in Brno",
                 pkg1F2: "1 Free add-on stop (friend or shop)",
                 pkg1F3: "Up to 4 passengers comfortably",
-                pkg1F4: "Zero surge pricing guarantees",
+                pkg1F4: "Price agreed before you ride",
                 pkg2Badge: "Go & Back",
                 pkg2Name: "Round-Trip Deal",
                 pkg2Desc: "Go & Back at your fixed schedule. Never hunt for a cab at 3 AM.",
-                pkg2Per: "Fixed round-trip rate per car",
+                pkg2Per: "Per car, both ways. Exact price confirmed before the ride",
                 pkg2F1: "Go & Back at pre-booked times",
                 pkg2F2: "1 Free stop on the way",
-                pkg2F3: "15 min free waiting guarantee",
+                pkg2F3: "15 min free waiting",
                 pkg2F4: "Free Coke or Water per person",
                 pkg3Badge: "Most Popular",
                 pkg3Name: "VIP Party Charter",
                 pkg3Desc: "Your private chauffeur for 5 full hours. Best for club hopping, birthdays & bachelor nights.",
-                pkg3Per: "Only ~625–800 CZK per person (group of 4)",
+                pkg3Per: "~625–800 CZK per person (group of 4). Exact price confirmed before the ride",
                 pkg3F1: "5 Full Hours (up to 50 km, Brno & area)",
                 pkg3F2: "Unlimited add-on stops inside Brno",
                 pkg3F3: "FREE Coke, Water & Chips combo",
@@ -896,7 +873,7 @@
                 tabGallery: "Gallery",
                 tabClubEyebrow: "Zero Waiting at 3 AM",
                 tabClubTitle: "Door-to-Door Club Hopping",
-                tabClubDesc: "Move between Brno's hottest clubs without waiting in the cold or paying Bolt/Uber surge prices. Unlimited stops inside Brno with our 5-hour VIP Charter.",
+                tabClubDesc: "Move between Brno's clubs without waiting in the cold, with the price agreed in advance. Unlimited stops inside Brno with our 5-hour VIP Charter (up to 50 km).",
                 tabClubF1: "Direct drop-offs right outside club entrances",
                 tabClubF2: "Pre-party playlist ready via Bluetooth",
                 tabBachEyebrow: "Make It Unforgettable",
@@ -919,7 +896,7 @@
                 gal4Title: "Snacks & Drinks Ready",
                 addEyebrow: "No Hidden Surprises",
                 addTitle: "Add-ons & House Rules",
-                addSubtitle: "Customize your night with extra time, stops, or snacks—everything crystal clear up front.",
+                addSubtitle: "Extra time, stops or snacks for your night. We confirm the exact price of any add-on before the ride.",
                 add1Title: "Extra Hour",
                 add1Desc: "Extend your VIP Party Charter beyond the initial 5 hours.",
                 add2Title: "Extra Stop",
@@ -965,6 +942,11 @@
                 btnSendEmail: "Send via Email",
                 footerLoc: "Brno, Czech Republic",
                 footerRights: "All rights reserved.",
+                formNotice: "This is a non-binding request. Your ride is booked only after we confirm the final price in writing. We use your details to handle your request, see our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> and <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.",
+                errPassengers: "We can take 1 to 4 passengers. Please adjust the number.",
+                linkPrivacy: "Privacy & Cookies",
+                linkTerms: "Terms & Conditions",
+                footerReg: "Registered in the Czech Trade Licensing Register",
                 errFill: "Please fill in your Name, Phone/WhatsApp, Email, Date & Time, and Pickup Location first.",
                 okSentWa: "Opening WhatsApp with your full ride plan! We will reply shortly to confirm.",
                 okSentEmail: "Opening your Email app with your full ride plan! We will reply shortly to confirm."
@@ -978,28 +960,28 @@
                 navBook: "Rezervovat",
                 heroBadge: "Víkendová párty a soukromá přeprava v Brně",
                 heroTagline: "Proměňte každou noc v VIP zážitek",
-                heroDesc: "Žádné přirážky jako u Bolt/Uber. Soukromé odvozy do klubů, 5hodinový párty charter, neomezené zastávky po Brně, vaše hudba přes Bluetooth a Cola s chipsy zdarma.",
+                heroDesc: "Soukromé víkendové odvozy do klubů s cenou domluvenou předem. 5hodinový párty charter, zastávky po Brně podle vás, vaše hudba přes Bluetooth a ve VIP Charteru Cola s chipsy v ceně.",
                 heroCtaPrimary: "Sestavit vlastní plán",
                 heroCtaSecondary: "Prohlédnout 3D balíčky",
-                feat1: "Garantované vyzvednutí",
+                feat1: "Vyzvednutí na objednávku",
                 feat2: "Zastávky navíc",
-                feat3: "Cola a chipsy v ceně",
+                feat3: "Cola a chipsy ve VIP",
                 feat4: "Vaše hudba v autě",
                 pkgEyebrow: "Transparentní ceny v Brně",
                 pkgTitle: "Vyberte si svou párty jízdu",
-                pkgSubtitle: "Pevná cena za celé auto až pro 4 osoby. Rozdělte se s přáteli a jeďte stylově.",
+                pkgSubtitle: "Cenová rozpětí platí za celé auto až pro 4 osoby. Přesnou konečnou cenu vám písemně potvrdíme před jízdou.",
                 pkg1Badge: "Jednosměrná",
                 pkg1Name: "Classic Drop",
                 pkg1Desc: "Rychlé a spolehlivé vyzvednutí nebo odvoz do jakéhokoli klubu či akce v Brně.",
-                pkg1Per: "Pevná cena za auto (až 4 hosté)",
+                pkg1Per: "Za auto, až 4 hosté. Přesná cena potvrzena před jízdou",
                 pkg1F1: "Jedna cesta do 15 km po Brně",
                 pkg1F2: "1 zastávka zdarma (kamarád / obchod)",
                 pkg1F3: "Pohodlně až pro 4 cestující",
-                pkg1F4: "Žádné noční přirážky",
+                pkg1F4: "Cena domluvená předem",
                 pkg2Badge: "Tam a zpět",
                 pkg2Name: "Round-Trip Deal",
                 pkg2Desc: "Cesta tam i zpět v přesný čas. Už žádné hledání taxíku ve 3 ráno.",
-                pkg2Per: "Pevná cena za obě cesty dohromady",
+                pkg2Per: "Za auto, obě cesty. Přesná cena potvrzena před jízdou",
                 pkg2F1: "Cesta tam i zpět v domluvený čas",
                 pkg2F2: "1 zastávka zdarma cestou",
                 pkg2F3: "15 min čekání zdarma",
@@ -1007,7 +989,7 @@
                 pkg3Badge: "Nejoblíbenější",
                 pkg3Name: "VIP Party Charter",
                 pkg3Desc: "Váš soukromý řidič na celých 5 hodin. Ideální pro club hopping, narozeniny i rozlučky.",
-                pkg3Per: "Pouze ~625–800 Kč na osobu (ve 4 lidech)",
+                pkg3Per: "~625–800 Kč na osobu (ve 4 lidech). Přesná cena potvrzena před jízdou",
                 pkg3F1: "Celých 5 hodin (do 50 km, Brno a okolí)",
                 pkg3F2: "Neomezené zastávky po Brně",
                 pkg3F3: "Cola, voda a chipsy ZDARMA",
@@ -1023,7 +1005,7 @@
                 tabGallery: "Galerie",
                 tabClubEyebrow: "Žádné čekání ve 3 ráno",
                 tabClubTitle: "Jízda od klubu ke klubu",
-                tabClubDesc: "Přejíždějte mezi nejlepšími brněnskými kluby bez čekání v zimě a bez přirážek Bolt/Uber. Neomezené zastávky po Brně s naším 5h VIP Charterem.",
+                tabClubDesc: "Přejíždějte mezi brněnskými kluby bez čekání v zimě a s cenou domluvenou předem. Neomezené zastávky po Brně s naším 5h VIP Charterem (do 50 km).",
                 tabClubF1: "Odvoz přímo ke vchodu do klubu",
                 tabClubF2: "Vlastní playlist přes Bluetooth",
                 tabBachEyebrow: "Nezapomenutelná noc",
@@ -1046,7 +1028,7 @@
                 gal4Title: "Občerstvení připraveno",
                 addEyebrow: "Žádná skrytá překvapení",
                 addTitle: "Doplňky a pravidla",
-                addSubtitle: "Přizpůsobte si noc extra časem, zastávkami nebo občerstvením – vše jasně předem.",
+                addSubtitle: "Extra čas, zastávky nebo občerstvení. Přesnou cenu každého doplňku potvrdíme před jízdou.",
                 add1Title: "Extra hodina",
                 add1Desc: "Prodloužení VIP Party Charteru nad rámec prvních 5 hodin.",
                 add2Title: "Extra zastávka",
@@ -1092,6 +1074,11 @@
                 btnSendEmail: "Odeslat e-mailem",
                 footerLoc: "Brno, Česká republika",
                 footerRights: "Všechna práva vyhrazena.",
+                formNotice: "Toto je nezávazná poptávka. Jízda je objednaná až poté, co vám písemně potvrdíme konečnou cenu. Vaše údaje použijeme k vyřízení poptávky, viz <a href='privacy.html?lang=cs' class='text-neon-cyan underline'>Zásady ochrany osobních údajů</a> a <a href='terms.html?lang=cs' class='text-neon-cyan underline'>Obchodní podmínky</a>.",
+                errPassengers: "Vezeme 1 až 4 cestující. Upravte prosím počet osob.",
+                linkPrivacy: "Ochrana osobních údajů a cookies",
+                linkTerms: "Obchodní podmínky",
+                footerReg: "Zapsán v živnostenském rejstříku",
                 errFill: "Vyplňte prosím jméno, telefon/WhatsApp, e-mail, datum/čas a místo vyzvednutí.",
                 okSentWa: "Otevíráme WhatsApp s vaším kompletním plánem! Brzy se ozveme s potvrzením.",
                 okSentEmail: "Otevíráme e-mailového klienta s vaším plánem! Brzy se ozveme s potvrzením."
@@ -1123,6 +1110,11 @@
                 if (dict[key]) el.innerHTML = dict[key];
             });
 
+            // Keep the chosen language on the legal pages (no cookies used)
+            document.querySelectorAll('[data-legal]').forEach(el => {
+                el.href = el.getAttribute('data-legal') + '?lang=' + lang;
+            });
+
             // Translate placeholders
             document.querySelectorAll('[data-i18n-ph]').forEach(el => {
                 const key = el.getAttribute('data-i18n-ph');
@@ -1135,6 +1127,8 @@
                 if (dict[key]) el.textContent = dict[key];
             });
         }
+
+        if (new URLSearchParams(location.search).get('lang') === 'cs') setLanguage('cs');
 
         // ============================================================
         // 2B. INTERACTIVE WEEKEND VIBE TABS
@@ -1191,6 +1185,13 @@
                 return;
             }
 
+            const passengerCount = Number(passengers);
+            if (!Number.isInteger(passengerCount) || passengerCount < 1 || passengerCount > 4) {
+                feedback.classList.remove('hidden');
+                feedbackText.textContent = dict.errPassengers;
+                return;
+            }
+
             let formattedDate = dateRaw;
             try {
                 const d = new Date(dateRaw);
@@ -1229,7 +1230,6 @@
                     ? 'Odesíláme rezervaci na fun.drive.cz@gmail.com...'
                     : 'Sending your booking request to fun.drive.cz@gmail.com...';
                 // Submit via Web3Forms to fun.drive.cz@gmail.com with mailto fallback
-                // Replace YOUR_WEB3FORMS_ACCESS_KEY below with your free key from https://web3forms.com
                 fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     headers: {
