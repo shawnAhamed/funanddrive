@@ -8,8 +8,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <!-- Styles, fonts and icons are hosted on our own domain -->
     <link rel="stylesheet" href="assets/site.css">
-    <link rel="stylesheet" href="assets/consent.css">
-    <script src="assets/consent.js" defer></script>
+    <link rel="stylesheet" href="assets/privacy-notice.css">
     <script src="assets/lucide.min.js"></script>
 
     <style>
@@ -121,8 +120,9 @@
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-gray-300">
+            <nav class="hidden lg:flex items-center gap-4 text-sm font-semibold text-gray-300">
                 <a href="#packages" class="hover:text-neon-cyan transition-colors" data-i18n="navPackages">Packages</a>
+                <a href="#airport" class="hover:text-neon-cyan transition-colors" data-i18n="navAirport">Airport Shuttle</a>
                 <a href="#gallery" class="hover:text-neon-magenta transition-colors" data-i18n="navGallery">Vibe Gallery</a>
                 <a href="#addons" class="hover:text-neon-cyan transition-colors" data-i18n="navAddons">Add-ons &amp; Rules</a>
                 <a href="#booking" class="hover:text-neon-magenta transition-colors" data-i18n="navCustom">Custom Plan</a>
@@ -288,7 +288,7 @@
                                     </li>
                                 </ul>
 
-                                <button onclick="goToContactForm()" class="w-full py-3.5 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
+                                <button onclick="selectPackage('classic-drop')" class="w-full py-3.5 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
                                     Select Package
                                 </button>
                             </div>
@@ -334,7 +334,7 @@
                                     </li>
                                 </ul>
 
-                                <button onclick="goToContactForm()" class="w-full py-4 rounded-xl btn-neon-magenta text-white font-black text-sm tracking-wide uppercase transition-all" data-i18n="selectVipBtn">
+                                <button onclick="selectPackage('vip-charter')" class="w-full py-4 rounded-xl btn-neon-magenta text-white font-black text-sm tracking-wide uppercase transition-all" data-i18n="selectVipBtn">
                                     Book VIP Charter
                                 </button>
                             </div>
@@ -355,8 +355,8 @@
 
                                 <div class="mb-6">
                                     <div class="flex items-baseline gap-1.5">
-                                        <span class="font-display font-black text-3xl text-white">1,000–1,200</span>
-                                        <span class="text-purple-400 font-bold">CZK</span>
+                                        <span class="font-display font-black text-3xl text-white" data-i18n="pkg2Price">1,000–3,500</span>
+                                        <span class="text-purple-400 font-bold" data-i18n="pkg2Currency">CZK</span>
                                     </div>
                                     <p class="text-xs text-gray-400 mt-1" data-i18n="pkg2Per">Per car, both ways. Exact price confirmed before the ride</p>
                                 </div>
@@ -378,15 +378,34 @@
                                         <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
                                         <span data-i18n="pkg2F4">Free Coke or Water per person</span>
                                     </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
+                                        <span data-i18n="pkg2F5">Up to 100 km in total (both ways)</span>
+                                    </li>
                                 </ul>
 
-                                <button onclick="goToContactForm()" class="w-full py-3.5 rounded-xl bg-neon-violet/25 hover:bg-neon-violet/45 border border-neon-violet/60 text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
+                                <button onclick="selectPackage('round-trip')" class="w-full py-3.5 rounded-xl bg-neon-violet/25 hover:bg-neon-violet/45 border border-neon-violet/60 text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
                                     Select Package
                                 </button>
                             </div>
                         </div>
                     </div>
 
+                </div>
+            </div>
+        </section>
+
+        <section id="airport" class="relative py-20 px-4 sm:px-6 lg:px-8 bg-surface/50 border-y border-white/10">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-panel rounded-3xl p-7 sm:p-10 border border-neon-cyan/35 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                    <div class="max-w-3xl">
+                        <span class="inline-block text-xs font-mono font-bold uppercase tracking-[0.25em] text-neon-cyan mb-3" data-i18n="airportEyebrow">Private door-to-door transfers</span>
+                        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mb-4" data-i18n="airportTitle">Airport Shuttle</h2>
+                        <p class="text-gray-300 leading-relaxed mb-4" data-i18n="airportDesc">Private transfers between Brno and Brno-Tuřany, Vienna, Prague and Bratislava airports, for up to 4 passengers, door to door.</p>
+                        <p class="text-neon-cyan font-bold mb-3" data-i18n="airportPrice">Price on request, confirmed in writing before the ride</p>
+                        <p class="text-sm text-gray-400" data-i18n="airportNotes">Please include your flight number and luggage details in the booking notes.</p>
+                    </div>
+                    <button type="button" onclick="selectPackage('airport-shuttle')" class="shrink-0 py-4 px-6 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all" data-i18n="airportSelect">Ask about an Airport Shuttle</button>
                 </div>
             </div>
         </section>
@@ -687,6 +706,17 @@
                     <div class="lg:col-span-7">
                         <div class="glass-panel rounded-3xl p-6 sm:p-9 border border-neon-magenta/35 shadow-[0_0_50px_rgba(123,44,191,0.22)]">
                             <form id="customBookingForm" class="space-y-5">
+                                <div>
+                                    <label for="planSelect" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblPackage">Ride package (optional)</label>
+                                    <select id="planSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-neon-cyan transition-colors">
+                                        <option value="" data-i18n-opt="optCustom">Custom ride</option>
+                                        <option value="classic-drop" data-i18n-opt="optClassic">Classic Drop (500–600 CZK)</option>
+                                        <option value="round-trip" data-i18n-opt="optRound">Round-Trip Deal (1,000–3,500 CZK)</option>
+                                        <option value="vip-charter" data-i18n-opt="optVip">VIP Party Charter (2,500–3,200 CZK)</option>
+                                        <option value="airport-shuttle" data-i18n-opt="optAirport">Airport Shuttle (price on request)</option>
+                                    </select>
+                                </div>
+
                                 <!-- Contact details -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
@@ -716,7 +746,12 @@
                                     </div>
                                 </div>
 
-                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n="formNotice">This is a non-binding enquiry. The form asks only for your name, phone, email and pickup/drop-off locations so we can respond and discuss your requested ride (GDPR Art. 6(1)(b)). The Email option sends your details through Web3Forms to our Gmail inbox; WhatsApp opens a message and sends details to WhatsApp only if you choose to send it. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.</p>
+                                <div>
+                                    <label for="custNotes" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblNotes">Notes (optional)</label>
+                                    <textarea id="custNotes" rows="3" data-i18n-ph="phNotes" placeholder="Include flight number and luggage details for airport trips." class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan transition-colors"></textarea>
+                                </div>
+
+                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n="formNotice">This is a non-binding enquiry. The form asks for your name, phone, email, pickup/drop-off locations, an optional package and notes so we can respond to your ride request (GDPR Art. 6(1)(b)). Email sends your details through Web3Forms to our Gmail inbox; if that fails, it opens your email app with the same details. WhatsApp opens a message containing your details and transmits them to WhatsApp/Meta to create the draft; you decide whether to send it to us. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.</p>
 
                                 <!-- Direct Action Buttons -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -750,7 +785,7 @@
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-start justify-between gap-6 text-sm text-gray-400">
             <div class="space-y-1">
                 <p class="text-gray-200 font-semibold">FUN &amp; Drive</p>
-                <p>Shawn Ahamed, IČO: 30052459</p>
+                <p>IČO: 30052459</p>
                 <p>Nové sady 988/2, Staré Brno, 602 00 Brno</p>
                 <p data-i18n="footerReg">Registered in the Czech Trade Licensing Register</p>
                 <p><a href="tel:+420733645003" class="hover:text-white">+420 733 645 003</a> · <a href="mailto:fun.drive.cz@gmail.com" class="hover:text-white">fun.drive.cz@gmail.com</a></p>
@@ -758,11 +793,19 @@
             <div class="space-y-2 md:text-right pr-16 md:pr-20">
                 <p><a href="privacy.html?lang=en" data-legal="privacy.html" class="underline hover:text-white" data-i18n="linkPrivacy">Privacy &amp; Cookies</a></p>
                 <p><a href="terms.html?lang=en" data-legal="terms.html" class="underline hover:text-white" data-i18n="linkTerms">Terms &amp; Conditions</a></p>
-                <p><button class="cookie-settings-button" data-cookie-settings>Cookie settings</button></p>
+                <p><a href="terms.html?lang=en#provider" data-legal="terms.html" data-legal-hash="#provider" class="underline hover:text-white" data-i18n="linkCompany">Company details</a></p>
                 <p>&copy; <span id="yearSpan"></span> FUN and Drive. <span data-i18n="footerRights">All rights reserved.</span></p>
             </div>
         </div>
     </footer>
+
+    <aside id="privacyNotice" class="privacy-notice privacy-notice-home" role="region" aria-live="polite" aria-labelledby="privacyNoticeText" hidden>
+        <p id="privacyNoticeText" data-i18n="privacyNoticeText">Privacy notice: we use the details you send only to handle your ride request. We use no advertising or analytics cookies. Photos and videos load from Unsplash and Pexels, which receive your IP address.</p>
+        <div class="privacy-notice-actions">
+            <a href="privacy.html?lang=en" data-legal="privacy.html" data-i18n="privacyNoticeLink">Privacy Policy</a>
+            <button type="button" id="privacyNoticeClose" data-i18n="privacyNoticeOk">OK</button>
+        </div>
+    </aside>
 
     <!-- Floating Quick-Chat WhatsApp Button -->
     <a href="https://wa.me/420733645003?text=Hi%20FUN%20and%20Drive%20Brno!%20I%20want%20to%20book%20a%20weekend%20party%20ride." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
@@ -783,6 +826,7 @@
             en: {
                 navSub: "Brno Nightlife",
                 navPackages: "Packages",
+                navAirport: "Airport Shuttle",
                 navGallery: "Vibe Gallery",
                 navAddons: "Add-ons & Rules",
                 navCustom: "Contact",
@@ -809,12 +853,15 @@
                 pkg1F4: "Price agreed before you ride",
                 pkg2Badge: "Go & Back",
                 pkg2Name: "Round-Trip Deal",
+                pkg2Price: "1,000–3,500",
+                pkg2Currency: "CZK",
                 pkg2Desc: "Go & Back at your fixed schedule. Never hunt for a cab at 3 AM.",
                 pkg2Per: "Per car, both ways. Exact price confirmed before the ride",
                 pkg2F1: "Go & Back at pre-booked times",
                 pkg2F2: "1 Free stop on the way",
                 pkg2F3: "15 min free waiting",
                 pkg2F4: "Free Coke or Water per person",
+                pkg2F5: "Up to 100 km in total (both ways)",
                 pkg3Badge: "Most Popular",
                 pkg3Name: "VIP Party Charter",
                 pkg3Desc: "Your private chauffeur for 5 full hours. Best for club hopping, birthdays & bachelor nights.",
@@ -825,6 +872,23 @@
                 pkg3F4: "Full Bluetooth / AUX music control",
                 selectPkgBtn: "Ask about a ride",
                 selectVipBtn: "Ask about the VIP ride",
+                airportEyebrow: "Private door-to-door transfers",
+                airportTitle: "Airport Shuttle",
+                airportDesc: "Private transfers between Brno and Brno-Tuřany, Vienna, Prague and Bratislava airports, for up to 4 passengers, door to door.",
+                airportPrice: "Price on request, confirmed in writing before the ride",
+                airportNotes: "Please include your flight number and luggage details in the booking notes.",
+                airportSelect: "Ask about an Airport Shuttle",
+                lblPackage: "Ride package (optional)",
+                optCustom: "Custom ride",
+                optClassic: "Classic Drop (500–600 CZK)",
+                optRound: "Round-Trip Deal (1,000–3,500 CZK)",
+                optVip: "VIP Party Charter (2,500–3,200 CZK)",
+                optAirport: "Airport Shuttle (price on request)",
+                lblNotes: "Notes (optional)",
+                phNotes: "Include flight number and luggage details for airport trips.",
+                privacyNoticeText: "Privacy notice: we use the details you send only to handle your ride request. We use no advertising or analytics cookies. Photos and videos load from Unsplash and Pexels, which receive your IP address.",
+                privacyNoticeLink: "Privacy Policy",
+                privacyNoticeOk: "OK",
                 galEyebrow: "Brno Nightlife & Drive",
                 galTitle: "Feel The Weekend Vibe",
                 galSubtitle: "Club lights, late-night city cruising, and unforgettable memories with your crew in Brno.",
@@ -890,9 +954,10 @@
                 btnSendEmail: "Send via Email",
                 footerLoc: "Brno, Czech Republic",
                 footerRights: "All rights reserved.",
-                formNotice: "This is a non-binding enquiry. The form asks only for your name, phone, email and pickup/drop-off locations so we can respond and discuss your requested ride (GDPR Art. 6(1)(b)). Email sends your details through Web3Forms to our Gmail inbox; if that fails, it opens your email app with the same details. WhatsApp opens a message containing your details and transmits them to WhatsApp/Meta to create the draft; you decide whether to send it to us. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.",
+                formNotice: "This is a non-binding enquiry. The form asks for your name, phone, email, pickup/drop-off locations, an optional package and notes so we can respond to your ride request (GDPR Art. 6(1)(b)). Email sends your details through Web3Forms to our Gmail inbox; if that fails, it opens your email app with the same details. WhatsApp opens a message containing your details and transmits them to WhatsApp/Meta to create the draft; you decide whether to send it to us. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.",
                 linkPrivacy: "Privacy & Cookies",
                 linkTerms: "Terms & Conditions",
+                linkCompany: "Company details",
                 footerReg: "Registered in the Czech Trade Licensing Register",
                 errFill: "Please fill in your name, phone, email, pickup location and drop-off location.",
                 okSentWa: "Opening WhatsApp with your contact details and route. Send the message to contact us.",
@@ -901,6 +966,7 @@
             cs: {
                 navSub: "Noční Brno",
                 navPackages: "Balíčky",
+                navAirport: "Letištní transfer",
                 navGallery: "Galerie",
                 navAddons: "Doplňky a pravidla",
                 navCustom: "Kontakt",
@@ -927,12 +993,15 @@
                 pkg1F4: "Cena domluvená předem",
                 pkg2Badge: "Tam a zpět",
                 pkg2Name: "Round-Trip Deal",
+                pkg2Price: "1 000–3 500",
+                pkg2Currency: "Kč",
                 pkg2Desc: "Cesta tam i zpět v přesný čas. Už žádné hledání taxíku ve 3 ráno.",
                 pkg2Per: "Za auto, obě cesty. Přesná cena potvrzena před jízdou",
                 pkg2F1: "Cesta tam i zpět v domluvený čas",
                 pkg2F2: "1 zastávka zdarma cestou",
                 pkg2F3: "15 min čekání zdarma",
                 pkg2F4: "Cola nebo voda pro každého zdarma",
+                pkg2F5: "Celkem do 100 km (tam i zpět)",
                 pkg3Badge: "Nejoblíbenější",
                 pkg3Name: "VIP Party Charter",
                 pkg3Desc: "Váš soukromý řidič na celých 5 hodin. Ideální pro club hopping, narozeniny i rozlučky.",
@@ -943,6 +1012,23 @@
                 pkg3F4: "Ovládání hudby přes Bluetooth / AUX",
                 selectPkgBtn: "Poptat jízdu",
                 selectVipBtn: "Poptat VIP jízdu",
+                airportEyebrow: "Soukromé transfery od dveří ke dveřím",
+                airportTitle: "Letištní transfer",
+                airportDesc: "Soukromé transfery mezi Brnem a letišti v Brně-Tuřanech, Vídni, Praze a Bratislavě, až pro 4 cestující, od dveří ke dveřím.",
+                airportPrice: "Cena na dotaz, písemně potvrzena před jízdou",
+                airportNotes: "Do poznámek prosím uveďte číslo letu a informace o zavazadlech.",
+                airportSelect: "Poptat letištní transfer",
+                lblPackage: "Balíček jízdy (volitelné)",
+                optCustom: "Jízda na míru",
+                optClassic: "Classic Drop (500–600 Kč)",
+                optRound: "Round-Trip Deal (1 000–3 500 Kč)",
+                optVip: "VIP Party Charter (2 500–3 200 Kč)",
+                optAirport: "Letištní transfer (cena na dotaz)",
+                lblNotes: "Poznámky (volitelné)",
+                phNotes: "U letištní jízdy uveďte číslo letu a informace o zavazadlech.",
+                privacyNoticeText: "Ochrana soukromí: údaje, které nám pošlete, používáme jen k vyřízení vaší poptávky. Nepoužíváme reklamní ani analytické cookies. Fotografie a videa se načítají z Unsplash a Pexels, které získají vaši IP adresu.",
+                privacyNoticeLink: "Zásady ochrany osobních údajů",
+                privacyNoticeOk: "Rozumím",
                 galEyebrow: "Noční Brno a jízda",
                 galTitle: "Zažijte víkendovou atmosféru",
                 galSubtitle: "Neonové kluby, noční jízda městem a nezapomenutelné chvíle s partou v Brně.",
@@ -1008,9 +1094,10 @@
                 btnSendEmail: "Odeslat e-mailem",
                 footerLoc: "Brno, Česká republika",
                 footerRights: "Všechna práva vyhrazena.",
-                formNotice: "Jde o nezávaznou poptávku. Formulář vyžaduje pouze jméno, telefon, e-mail a místa vyzvednutí a cíle, abychom vám mohli odpovědět a domluvit jízdu (čl. 6 odst. 1 písm. b) GDPR). E-mail odešle údaje přes Web3Forms do naší schránky Gmail; pokud se to nepodaří, otevře se e-mailová aplikace se stejnými údaji. WhatsApp otevře zprávu s vašimi údaji a předá je službě WhatsApp/Meta pro vytvoření konceptu; sami se rozhodnete, zda nám zprávu odešlete. Příjemce, dobu uchování a svá práva najdete v <a href='privacy.html?lang=cs' class='text-neon-cyan underline'>zásadách ochrany osobních údajů</a>; viz také <a href='terms.html?lang=cs' class='text-neon-cyan underline'>obchodní podmínky</a>.",
+                formNotice: "Jde o nezávaznou poptávku. Formulář požaduje jméno, telefon, e-mail, místa vyzvednutí a cíle, volitelný balíček a poznámky, abychom mohli odpovědět na vaši poptávku (čl. 6 odst. 1 písm. b) GDPR). E-mail odešle údaje přes Web3Forms do naší schránky Gmail; pokud se to nepodaří, otevře se e-mailová aplikace se stejnými údaji. WhatsApp otevře zprávu s vašimi údaji a předá je službě WhatsApp/Meta pro vytvoření konceptu; sami se rozhodnete, zda nám zprávu odešlete. Příjemce, dobu uchování a svá práva najdete v <a href='privacy.html?lang=cs' class='text-neon-cyan underline'>zásadách ochrany osobních údajů</a>; viz také <a href='terms.html?lang=cs' class='text-neon-cyan underline'>obchodní podmínky</a>.",
                 linkPrivacy: "Ochrana osobních údajů a cookies",
                 linkTerms: "Obchodní podmínky",
+                linkCompany: "Údaje o provozovateli",
                 footerReg: "Zapsán v živnostenském rejstříku",
                 errFill: "Vyplňte prosím jméno, telefon, e-mail, místo vyzvednutí a místo cíle.",
                 okSentWa: "Otevíráme WhatsApp s vašimi kontaktními údaji a trasou. Zprávu odešlete klepnutím na tlačítko Odeslat.",
@@ -1045,7 +1132,7 @@
 
             // Carry the chosen language to legal pages in the URL.
             document.querySelectorAll('[data-legal]').forEach(el => {
-                el.href = el.getAttribute('data-legal') + '?lang=' + lang;
+                el.href = el.getAttribute('data-legal') + '?lang=' + lang + (el.getAttribute('data-legal-hash') || '');
             });
 
             // Translate placeholders
@@ -1090,6 +1177,15 @@
             setTimeout(() => document.getElementById('custName').focus(), 600);
         }
 
+        function selectPackage(packageValue) {
+            const packageSelect = document.getElementById('planSelect');
+            packageSelect.value = packageValue;
+            if (packageSelect.value !== packageValue) {
+                throw new Error("Unknown ride package: " + packageValue);
+            }
+            goToContactForm();
+        }
+
         // ============================================================
         // 4. DIRECT BOOKING (WHATSAPP & EMAIL)
         // ============================================================
@@ -1104,6 +1200,8 @@
             const email = document.getElementById('custEmail').value.trim();
             const pickup = document.getElementById('custPickup').value.trim();
             const dest = document.getElementById('custDest').value.trim();
+            const selectedPackage = document.getElementById('planSelect').selectedOptions[0].textContent;
+            const notes = document.getElementById('custNotes').value.trim();
 
             if (!form.reportValidity()) return;
 
@@ -1113,12 +1211,14 @@
                 return;
             }
 
-            const msg = "FUN and Drive Brno — Ride Enquiry\n\n" +
+            let msg = "FUN and Drive Brno — Ride Enquiry\n\n" +
                         "Name: " + name + "\n" +
                         "Phone/WhatsApp: " + phone + "\n" +
                         "Email: " + email + "\n" +
                         "Pickup: " + pickup + "\n" +
                         "Drop-off: " + dest;
+            if (document.getElementById('planSelect').value) msg += "\nPackage: " + selectedPackage;
+            if (notes) msg += "\nNotes: " + notes;
 
             const encoded = encodeURIComponent(msg);
             const subject = encodeURIComponent("FUN and Drive Brno - Ride Enquiry");
@@ -1146,7 +1246,9 @@
                         Phone_WhatsApp: phone,
                         Email: email,
                         Pickup: pickup,
-                        Dropoff: dest
+                        Dropoff: dest,
+                        Package: document.getElementById('planSelect').value ? selectedPackage : '',
+                        Notes: notes
                     })
                 }).then(function(response) {
                     return response.json().then(function(data) {
@@ -1220,6 +1322,31 @@
                 requestAnimationFrame(draw);
             }
             window.addEventListener('load', draw);
+        })();
+    </script>
+    <script>
+        (function () {
+            const notice = document.getElementById('privacyNotice');
+            const closeButton = document.getElementById('privacyNoticeClose');
+            let noticeSeen = false;
+
+            try {
+                window.localStorage.removeItem('funanddrive.analyticsConsent.v1');
+                noticeSeen = window.localStorage.getItem('privacyNoticeSeen') === '1';
+            } catch (error) {
+                console.warn('Unable to access the privacy notice preference.', error);
+            }
+
+            if (noticeSeen) return;
+            notice.hidden = false;
+            closeButton.addEventListener('click', function () {
+                try {
+                    window.localStorage.setItem('privacyNoticeSeen', '1');
+                } catch (error) {
+                    console.warn('Unable to save the privacy notice preference.', error);
+                }
+                notice.hidden = true;
+            });
         })();
     </script>
 </body>

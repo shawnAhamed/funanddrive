@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms &amp; Conditions | FUN and Drive</title>
     <link rel="stylesheet" href="assets/site.css">
-    <link rel="stylesheet" href="assets/consent.css">
-    <script src="assets/consent.js" defer></script>
+    <link rel="stylesheet" href="assets/privacy-notice.css">
 </head>
 <body class="legal-body min-h-screen">
     <header class="border-b border-white/10">
@@ -19,7 +18,7 @@
 <article data-lang="en" lang="en">
 <h1>Terms &amp; Conditions</h1>
 <p>Effective from 21 December 2026</p>
-<h2>1. Provider</h2>
+<h2 id="provider">1. Provider</h2>
 <p><strong>Shawn Ahamed</strong> (FUN and Drive), IČO: 30052459, Nové sady 988/2, Staré Brno, 602 00 Brno, registered in the Czech Trade Licensing Register. Contact: <a href="tel:+420733645003">+420 733 645 003</a>, <a href="mailto:fun.drive.cz@gmail.com">fun.drive.cz@gmail.com</a>.</p>
 <h2>2. How booking works</h2>
 <ul>
@@ -36,6 +35,7 @@
 <h2>4. Extras</h2>
 <ul>
 <li><strong>Extra hour (VIP Party Charter):</strong> 500 CZK</li>
+<li><strong>Round-Trip package:</strong> includes up to 100 km in total (both ways).</li>
 <li><strong>Extra stop (Classic Drop, Round-Trip):</strong> 100–150 CZK</li>
 <li><strong>Waiting:</strong> first 15 minutes free, then 100 CZK per started 15 minutes</li>
 <li><strong>Outside Brno or over the package distance:</strong> 15–20 CZK per km</li>
@@ -82,6 +82,7 @@
 <h2>4. Doplňky</h2>
 <ul>
 <li><strong>Hodina navíc (VIP Party Charter):</strong> 500 Kč</li>
+<li><strong>Balíček Round-Trip:</strong> zahrnuje celkem až 100 km (tam i zpět).</li>
 <li><strong>Zastávka navíc (Classic Drop, Round-Trip):</strong> 100–150 Kč</li>
 <li><strong>Čekání:</strong> prvních 15 minut zdarma, poté 100 Kč za každých započatých 15 minut</li>
 <li><strong>Mimo Brno nebo nad kilometrový limit balíčku:</strong> 15–20 Kč za km</li>
@@ -113,7 +114,7 @@
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-start justify-between gap-6 text-sm text-gray-400">
             <div class="space-y-1">
                 <p class="text-gray-200 font-semibold">FUN &amp; Drive</p>
-                <p>Shawn Ahamed, IČO: 30052459</p>
+                <p>IČO: 30052459</p>
                 <p>Nové sady 988/2, Staré Brno, 602 00 Brno</p>
                 <p data-k="footerReg">Registered in the Czech Trade Licensing Register</p>
                 <p><a href="tel:+420733645003" class="hover:text-white">+420 733 645 003</a> · <a href="mailto:fun.drive.cz@gmail.com" class="hover:text-white">fun.drive.cz@gmail.com</a></p>
@@ -121,21 +122,57 @@
             <div class="space-y-2 md:text-right pr-16 md:pr-20">
                 <p><a href="privacy.html?lang=en" data-legal="privacy.html" class="underline hover:text-white" data-k="linkPrivacy">Privacy &amp; Cookies</a></p>
                 <p><a href="terms.html?lang=en" data-legal="terms.html" class="underline hover:text-white" data-k="linkTerms">Terms &amp; Conditions</a></p>
-                <p><button class="cookie-settings-button" data-cookie-settings>Cookie settings</button></p>
+                <p><a href="terms.html?lang=en#provider" data-legal="terms.html" data-legal-hash="#provider" class="underline hover:text-white" data-k="linkCompany">Company details</a></p>
                 <p>&copy; <span id="yearSpan"></span> FUN and Drive. <span data-k="footerRights">All rights reserved.</span></p>
             </div>
         </div>
     </footer>
+    <aside id="privacyNotice" class="privacy-notice" role="region" aria-live="polite" aria-labelledby="privacyNoticeText" hidden>
+        <p id="privacyNoticeText" data-k="privacyNoticeText">Privacy notice: we use the details you send only to handle your ride request. We use no advertising or analytics cookies. Photos and videos load from Unsplash and Pexels, which receive your IP address.</p>
+        <div class="privacy-notice-actions">
+            <a href="privacy.html?lang=en" data-legal="privacy.html" data-k="privacyNoticeLink">Privacy Policy</a>
+            <button type="button" id="privacyNoticeClose" data-k="privacyNoticeOk">OK</button>
+        </div>
+    </aside>
     <script>
         document.getElementById('yearSpan').textContent = new Date().getFullYear();
         if (new URLSearchParams(location.search).get('lang') === 'cs') {
             document.documentElement.lang = 'cs';
             document.title = 'Obchodní podmínky | FUN and Drive';
             document.querySelectorAll('[data-lang]').forEach(el => el.hidden = el.dataset.lang !== 'cs');
-            document.querySelectorAll('[data-legal]').forEach(el => el.href = el.dataset.legal + '?lang=cs');
-            const cs = { footerReg: 'Zapsán v živnostenském rejstříku', linkPrivacy: 'Ochrana osobních údajů a cookies', linkTerms: 'Obchodní podmínky', footerRights: 'Všechna práva vyhrazena.' };
+            document.querySelector('[data-lang="en"] h2').removeAttribute('id');
+            const providerHeading = document.querySelector('[data-lang="cs"] h2');
+            providerHeading.id = 'provider';
+            if (location.hash === '#provider') providerHeading.scrollIntoView();
+            document.querySelectorAll('[data-legal]').forEach(el => el.href = el.dataset.legal + '?lang=cs' + (el.dataset.legalHash || ''));
+            const cs = { footerReg: 'Zapsán v živnostenském rejstříku', linkPrivacy: 'Ochrana osobních údajů a cookies', linkTerms: 'Obchodní podmínky', linkCompany: 'Údaje o provozovateli', footerRights: 'Všechna práva vyhrazena.', privacyNoticeText: 'Ochrana soukromí: údaje, které nám pošlete, používáme jen k vyřízení vaší poptávky. Nepoužíváme reklamní ani analytické cookies. Fotografie a videa se načítají z Unsplash a Pexels, které získají vaši IP adresu.', privacyNoticeLink: 'Zásady ochrany osobních údajů', privacyNoticeOk: 'Rozumím' };
             document.querySelectorAll('[data-k]').forEach(el => el.textContent = cs[el.dataset.k]);
         }
+    </script>
+    <script>
+        (function () {
+            const notice = document.getElementById('privacyNotice');
+            const closeButton = document.getElementById('privacyNoticeClose');
+            let noticeSeen = false;
+
+            try {
+                window.localStorage.removeItem('funanddrive.analyticsConsent.v1');
+                noticeSeen = window.localStorage.getItem('privacyNoticeSeen') === '1';
+            } catch (error) {
+                console.warn('Unable to access the privacy notice preference.', error);
+            }
+
+            if (noticeSeen) return;
+            notice.hidden = false;
+            closeButton.addEventListener('click', function () {
+                try {
+                    window.localStorage.setItem('privacyNoticeSeen', '1');
+                } catch (error) {
+                    console.warn('Unable to save the privacy notice preference.', error);
+                }
+                notice.hidden = true;
+            });
+        })();
     </script>
 </body>
 </html>
