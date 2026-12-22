@@ -9,7 +9,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <!-- Styles, fonts and icons are hosted on our own domain -->
     <link rel="stylesheet" href="assets/site.css">
-    <link rel="stylesheet" href="assets/privacy-notice.css">
+    <link rel="stylesheet" href="assets/consent.css">
+    <script src="assets/consent.js" defer></script>
     <script src="assets/lucide.min.js"></script>
 
     <style>
@@ -795,16 +796,22 @@
                 <p><a href="privacy.html?lang=en" data-legal="privacy.html" class="underline hover:text-white" data-i18n="linkPrivacy">Privacy &amp; Cookies</a></p>
                 <p><a href="terms.html?lang=en" data-legal="terms.html" class="underline hover:text-white" data-i18n="linkTerms">Terms &amp; Conditions</a></p>
                 <p><a href="terms.html?lang=en#provider" data-legal="terms.html" data-legal-hash="#provider" class="underline hover:text-white" data-i18n="linkCompany">Company details</a></p>
+                <p><button type="button" class="cookie-settings-button" data-cookie-settings aria-controls="cookieConsentBanner" aria-expanded="false" data-i18n="cookieSettings">Cookie settings</button></p>
                 <p>&copy; <span id="yearSpan"></span> FUN and Drive. <span data-i18n="footerRights">All rights reserved.</span></p>
             </div>
         </div>
     </footer>
 
-    <aside id="privacyNotice" class="privacy-notice privacy-notice-home" role="region" aria-live="polite" aria-labelledby="privacyNoticeText" hidden>
-        <p id="privacyNoticeText" data-i18n="privacyNoticeText">Privacy notice: we use the details you send only to handle your ride request. We use no advertising or analytics cookies. Photos and videos load from Unsplash and Pexels, which receive your IP address.</p>
-        <div class="privacy-notice-actions">
-            <a href="privacy.html?lang=en" data-legal="privacy.html" data-i18n="privacyNoticeLink">Privacy Policy</a>
-            <button type="button" id="privacyNoticeClose" data-i18n="privacyNoticeOk">OK</button>
+    <aside id="cookieConsentBanner" class="cookie-consent-banner cookie-consent-home" role="region" aria-live="polite" aria-labelledby="cookieConsentTitle" aria-describedby="cookieConsentDescription" hidden>
+        <div class="cookie-consent-copy">
+            <h2 id="cookieConsentTitle" tabindex="-1" data-i18n="cookieTitle">Privacy choices</h2>
+            <p id="cookieConsentDescription" data-i18n="cookieDescription">Google Analytics is optional. If you choose “Accept all,” analytics will run to help us understand how the site is used. It stays off unless you allow it. You can change your choice later in Cookie settings.</p>
+            <a href="privacy.html?lang=en" data-legal="privacy.html" data-i18n="cookiePrivacyLink">Privacy &amp; Cookies</a>
+            <p id="cookieConsentError" class="cookie-consent-error" role="alert" data-i18n="cookieError" hidden>Something went wrong. Analytics has not been enabled. You can try again or reject optional cookies.</p>
+        </div>
+        <div class="cookie-consent-actions">
+            <button type="button" class="cookie-consent-accept" data-consent-choice="granted" data-i18n="cookieAccept">Accept all</button>
+            <button type="button" data-consent-choice="denied" data-i18n="cookieReject">Reject optional</button>
         </div>
     </aside>
 
@@ -887,9 +894,13 @@
                 optAirport: "Airport Shuttle (price on request)",
                 lblNotes: "Notes (optional)",
                 phNotes: "Include flight number and luggage details for airport trips.",
-                privacyNoticeText: "Privacy notice: we use the details you send only to handle your ride request. We use no advertising or analytics cookies. Photos and videos load from Unsplash and Pexels, which receive your IP address.",
-                privacyNoticeLink: "Privacy Policy",
-                privacyNoticeOk: "OK",
+                cookieTitle: "Privacy choices",
+                cookieDescription: "Google Analytics is optional. If you choose “Accept all,” analytics will run to help us understand how the site is used. It stays off unless you allow it. You can change your choice later in Cookie settings.",
+                cookiePrivacyLink: "Privacy & Cookies",
+                cookieAccept: "Accept all",
+                cookieReject: "Reject optional",
+                cookieSettings: "Cookie settings",
+                cookieError: "Something went wrong. Analytics has not been enabled. You can try again or reject optional cookies.",
                 galEyebrow: "Brno Nightlife & Drive",
                 galTitle: "Feel The Weekend Vibe",
                 galSubtitle: "Club lights, late-night city cruising, and unforgettable memories with your crew in Brno.",
@@ -1027,9 +1038,13 @@
                 optAirport: "Letištní transfer (cena na dotaz)",
                 lblNotes: "Poznámky (volitelné)",
                 phNotes: "U letištní jízdy uveďte číslo letu a informace o zavazadlech.",
-                privacyNoticeText: "Ochrana soukromí: údaje, které nám pošlete, používáme jen k vyřízení vaší poptávky. Nepoužíváme reklamní ani analytické cookies. Fotografie a videa se načítají z Unsplash a Pexels, které získají vaši IP adresu.",
-                privacyNoticeLink: "Zásady ochrany osobních údajů",
-                privacyNoticeOk: "Rozumím",
+                cookieTitle: "Nastavení soukromí",
+                cookieDescription: "Google Analytics je volitelný. Pokud zvolíte „Přijmout vše“, analytika nám pomůže porozumět používání webu. Bez vašeho souhlasu zůstane vypnutá. Volbu můžete později změnit v Nastavení cookies.",
+                cookiePrivacyLink: "Ochrana osobních údajů a cookies",
+                cookieAccept: "Přijmout vše",
+                cookieReject: "Odmítnout volitelné",
+                cookieSettings: "Nastavení cookies",
+                cookieError: "Něco se pokazilo. Analytika nebyla povolena. Můžete to zkusit znovu nebo odmítnout volitelné cookies.",
                 galEyebrow: "Noční Brno a jízda",
                 galTitle: "Zažijte víkendovou atmosféru",
                 galSubtitle: "Neonové kluby, noční jízda městem a nezapomenutelné chvíle s partou v Brně.",
@@ -1323,31 +1338,6 @@
                 requestAnimationFrame(draw);
             }
             window.addEventListener('load', draw);
-        })();
-    </script>
-    <script>
-        (function () {
-            const notice = document.getElementById('privacyNotice');
-            const closeButton = document.getElementById('privacyNoticeClose');
-            let noticeSeen = false;
-
-            try {
-                window.localStorage.removeItem('funanddrive.analyticsConsent.v1');
-                noticeSeen = window.localStorage.getItem('privacyNoticeSeen') === '1';
-            } catch (error) {
-                console.warn('Unable to access the privacy notice preference.', error);
-            }
-
-            if (noticeSeen) return;
-            notice.hidden = false;
-            closeButton.addEventListener('click', function () {
-                try {
-                    window.localStorage.setItem('privacyNoticeSeen', '1');
-                } catch (error) {
-                    console.warn('Unable to save the privacy notice preference.', error);
-                }
-                notice.hidden = true;
-            });
         })();
     </script>
 </body>

@@ -6,7 +6,8 @@
     <title>Privacy &amp; Cookies | FUN and Drive</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="assets/site.css">
-    <link rel="stylesheet" href="assets/privacy-notice.css">
+    <link rel="stylesheet" href="assets/consent.css">
+    <script src="assets/consent.js" defer></script>
 </head>
 <body class="legal-body min-h-screen">
     <header class="border-b border-white/10">
@@ -25,10 +26,12 @@
 <p>Our contact form asks for your name, email address, phone number, pickup location and drop-off location. You may also select a package and add optional notes, such as a flight number and luggage details. If you contact us by email, phone or WhatsApp, we also process the contact details and message you choose to send. Please do not include sensitive information.</p>
 <p>We use this information only to respond to your enquiry and discuss the ride you requested. The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR). Providing the form details is voluntary, but without them we may be unable to respond or discuss your route. We do not use these details for marketing, sell them, or make automated decisions about you.</p>
 <p>When you visit the website, the hosting provider and external media providers may receive technical data such as your IP address, browser and request time so they can deliver the site and media. We use this to operate and secure the site (Art. 6(1)(f) GDPR).</p>
+<p>Google Analytics is optional and is loaded through our Google Tag Manager container (GTM-WVHP89Q9) only after you choose “Accept all” in the consent banner. It measures website visits and interactions using analytics cookies and technical usage data. The legal basis is your consent (Art. 6(1)(a) GDPR). You can change or withdraw your choice at any time using “Cookie settings”; withdrawal does not affect processing already completed.</p>
 <h2>3. Who receives the data</h2>
 <ul>
 <li><strong>Web3Forms (Web3Creative) and its service providers:</strong> when you choose Email, the form sends your details through Web3Forms so the enquiry can be delivered to us. If that delivery fails, the site may open your email application with the same details to send to us.</li>
 <li><strong>Google (Gmail):</strong> receives and stores the email in our inbox.</li>
+<li><strong>Google Analytics:</strong> if you choose “Accept all,” Google receives website usage and technical data through our Google Tag Manager container.</li>
 <li><strong>WhatsApp (Meta):</strong> if you choose WhatsApp, the site opens a message draft containing your details. Opening it sends the message text to WhatsApp/Meta to create the draft; you decide whether to send the message to us.</li>
 <li><strong>Website hosting provider:</strong> receives technical request data to host and secure the site.</li>
 <li><strong>Unsplash and Pexels:</strong> some photos and videos load directly from their servers, which receive technical request data such as your IP address and browser information.</li>
@@ -36,15 +39,17 @@
 </ul>
 <p>Web3Forms says it may also process technical submission details, such as IP address, browser information, time and referring page, for delivery, troubleshooting and spam prevention. These providers receive data to deliver the service you chose; we do not sell your contact details or use them for advertising.</p>
 <h2>4. Processing outside the EEA</h2>
-<p>Some providers may process data outside the European Economic Area. Web3Forms states that it uses Standard Contractual Clauses where applicable; see its <a href="https://web3forms.com/dpa">Data Processing Agreement and transfer information</a>. Google and Meta describe their processing and transfer arrangements in their privacy policies. Contact us if you would like details of the safeguards applicable to our use of these services.</p>
+<p>Some providers may process data outside the European Economic Area. Web3Forms states that it uses Standard Contractual Clauses where applicable; see its <a href="https://web3forms.com/dpa">Data Processing Agreement and transfer information</a>. Google (including Google Analytics) and Meta describe their processing and transfer arrangements in their privacy policies. Contact us if you would like details of the safeguards applicable to our use of these services.</p>
 <h2>5. How long data is kept</h2>
 <p>We do not maintain a separate customer database. Messages are handled in our Gmail inbox or, if you send a WhatsApp message, in our WhatsApp chat. We use them while needed to respond to and handle your enquiry, then delete our copies when they are no longer needed, unless we must keep them to meet a legal obligation or handle a claim.</p>
 <p>Web3Forms also receives Email-form submissions. Its <a href="https://web3forms.com/privacy">published privacy policy</a> says submissions expire after three years by default, and that form owners may choose a shorter period (as little as seven days on eligible forms). We have not verified the retention setting for this form. Deleting a Web3Forms submission does not delete copies already delivered to our inbox. Providers may retain logs or backups under their own retention policies.</p>
+<p>If you allow analytics, Google Analytics retains usage data according to the retention settings for the associated Google Analytics property. We have not verified that setting; see Google's privacy information and the property's settings for details.</p>
 <h2>6. Your rights</h2>
 <p>You may ask for access, correction, erasure, restriction or, where applicable, a portable copy of your data. You may object to processing based on legitimate interests. Contact requests are processed on a pre-contractual basis. To exercise your rights, write to <a href="mailto:fun.drive.cz@gmail.com">fun.drive.cz@gmail.com</a>. We respond within one month, subject to lawful extensions.</p>
 <p>You may also complain to the Czech data protection authority, Úřad pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, <a href="https://uoou.gov.cz">uoou.gov.cz</a>.</p>
 <h2>7. Cookies</h2>
-<p>We do not set cookies. We store one technical value in your browser’s local storage, <code>privacyNoticeSeen = "1"</code>, only to remember that you closed this privacy notice. It remains until you clear your browser data. The informational notice is not a request for consent.</p>
+<p>Analytics is off by default. The Google Tag Manager container (GTM-WVHP89Q9), configured for Google Analytics, loads only after you choose “Accept all.” Google Analytics may then set analytics cookies such as <code>_ga</code> and <code>_ga_*</code> to distinguish visitors and measure site use. Choosing “Reject optional” prevents the container from loading. You can change your choice later using “Cookie settings” in the footer.</p>
+<p>We store your choice in browser local storage as <code>funanddrive.analyticsConsent.v1</code> with the value <code>granted</code> or <code>denied</code>; this is not a cookie and remains until you clear browser data. No optional analytics cookies are set before consent.</p>
 <p>Photos and videos load directly from Unsplash and Pexels, which receive your IP address and may use their own technologies under their policies.</p>
 </article>
 <article data-lang="cs" lang="cs" hidden>
@@ -56,10 +61,12 @@
 <p>Kontaktní formulář požaduje vaše jméno, e-mail, telefonní číslo, místo vyzvednutí a místo cíle. Můžete také vybrat balíček a přidat nepovinné poznámky, například číslo letu a informace o zavazadlech. Pokud nás kontaktujete e-mailem, telefonicky nebo přes WhatsApp, zpracováváme také kontaktní údaje a obsah zprávy, které nám sami sdělíte. Neposílejte nám citlivé údaje.</p>
 <p>Tyto údaje používáme pouze k odpovědi na vaši poptávku a k domluvě požadované jízdy. Právním základem je jednání o uzavření smlouvy na vaši žádost (čl. 6 odst. 1 písm. b) GDPR). Poskytnutí údajů ve formuláři je dobrovolné, ale bez nich vám nemusíme být schopni odpovědět nebo domluvit trasu. Údaje nepoužíváme k marketingu, neprodáváme je ani o vás neprovádíme automatizovaná rozhodnutí.</p>
 <p>Při návštěvě webu mohou poskytovatel hostingu a poskytovatelé externích médií získat technické údaje, například IP adresu, údaje o prohlížeči a čas požadavku, aby mohli web a média zobrazit. Tyto údaje používáme k provozu a zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</p>
+<p>Google Analytics je volitelný a načte se přes náš kontejner Google Tag Manager (GTM-WVHP89Q9) pouze poté, co v liště souhlasu zvolíte „Přijmout vše“. Měří návštěvy a interakce na webu pomocí analytických cookies a technických údajů o používání. Právním základem je váš souhlas (čl. 6 odst. 1 písm. a) GDPR). Volbu můžete kdykoli změnit nebo odvolat v „Nastavení cookies“; odvolání nemá vliv na již provedené zpracování.</p>
 <h2>3. Kdo údaje přijímá</h2>
 <ul>
 <li><strong>Web3Forms (Web3Creative) a jeho poskytovatelé služeb:</strong> při výběru e-mailu se vaše údaje odešlou přes Web3Forms, aby nám byla poptávka doručena. Pokud se doručení nezdaří, web může otevřít e-mailovou aplikaci se stejnými údaji k odeslání nám.</li>
 <li><strong>Google (Gmail):</strong> přijímá a ukládá e-mail v naší schránce.</li>
+<li><strong>Google Analytics:</strong> pokud zvolíte „Přijmout vše“, Google obdrží údaje o používání webu a technické údaje prostřednictvím našeho kontejneru Google Tag Manager.</li>
 <li><strong>WhatsApp (Meta):</strong> při výběru WhatsAppu web otevře koncept zprávy s vašimi údaji. Při jeho otevření se text zprávy odešle službě WhatsApp/Meta pro vytvoření konceptu; sami se rozhodnete, zda zprávu odešlete nám.</li>
 <li><strong>Poskytovatel hostingu:</strong> zpracovává technické údaje požadavku za účelem provozu a zabezpečení webu.</li>
 <li><strong>Unsplash a Pexels:</strong> některé fotografie a videa se načítají přímo z jejich serverů, které obdrží technické údaje požadavku, například IP adresu a informace o prohlížeči.</li>
@@ -67,15 +74,17 @@
 </ul>
 <p>Web3Forms uvádí, že může zpracovávat také technické údaje o odeslání, například IP adresu, informace o prohlížeči, čas a odkazující stránku, a to kvůli doručení, řešení problémů a ochraně proti spamu. Poskytovatelé dostávají údaje kvůli doručení zvolené služby; kontaktní údaje neprodáváme ani nepoužíváme k reklamě.</p>
 <h2>4. Zpracování mimo EHP</h2>
-<p>Někteří poskytovatelé mohou zpracovávat údaje mimo Evropský hospodářský prostor. Web3Forms uvádí, že v příslušných případech používá standardní smluvní doložky; viz jeho <a href="https://web3forms.com/dpa">dohoda o zpracování údajů a informace o předávání</a>. Google a Meta popisují zpracování a předávání údajů ve svých zásadách ochrany osobních údajů. O informace k zárukám platným pro naše využití služeb nás můžete požádat.</p>
+<p>Někteří poskytovatelé mohou zpracovávat údaje mimo Evropský hospodářský prostor. Web3Forms uvádí, že v příslušných případech používá standardní smluvní doložky; viz jeho <a href="https://web3forms.com/dpa">dohoda o zpracování údajů a informace o předávání</a>. Google (včetně Google Analytics) a Meta popisují zpracování a předávání údajů ve svých zásadách ochrany osobních údajů. O informace k zárukám platným pro naše využití služeb nás můžete požádat.</p>
 <h2>5. Jak dlouho údaje uchováváme</h2>
 <p>Nevedeme samostatnou databázi zákazníků. Zprávy vyřizujeme v naší schránce Gmail nebo, pokud odešlete zprávu, v našem chatu WhatsApp. Používáme je po dobu potřebnou k odpovědi a vyřízení poptávky a naše kopie poté smažeme, jakmile již nejsou potřebné, s výjimkou zákonné povinnosti nebo řešení nároku.</p>
 <p>Web3Forms také obdrží poptávky odeslané e-mailem. Podle jeho <a href="https://web3forms.com/privacy">zveřejněných zásad ochrany osobních údajů</a> se záznamy standardně mažou po třech letech a vlastník formuláře může nastavit kratší dobu (u způsobilých formulářů až sedm dní). Nastavení uchování tohoto formuláře jsme neověřili. Smazání záznamu ve Web3Forms nesmaže kopie již doručené do naší schránky. Poskytovatelé mohou uchovávat protokoly nebo zálohy podle vlastních pravidel.</p>
+<p>Pokud analytiku povolíte, Google Analytics uchovává údaje o používání podle nastavení uchovávání v příslušné službě Google Analytics. Toto nastavení jsme neověřili; podrobnosti najdete v informacích o ochraně soukromí Google a v nastavení této služby.</p>
 <h2>6. Vaše práva</h2>
 <p>Můžete požádat o přístup k údajům, jejich opravu, výmaz, omezení zpracování nebo, pokud je to použitelné, o kopii v přenositelném formátu. Proti zpracování založenému na oprávněném zájmu můžete vznést námitku. Kontaktní poptávky zpracováváme v rámci jednání o smlouvě. S žádostí se obraťte na <a href="mailto:fun.drive.cz@gmail.com">fun.drive.cz@gmail.com</a>. Odpovíme do jednoho měsíce, případně v zákonné prodloužené lhůtě.</p>
 <p>Stížnost můžete podat také u Úřadu pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, <a href="https://uoou.gov.cz">uoou.gov.cz</a>.</p>
 <h2>7. Cookies</h2>
-<p>Nenastavujeme cookies. V místním úložišti prohlížeče uchováváme jednu technickou hodnotu <code>privacyNoticeSeen = "1"</code>, pouze abychom si zapamatovali, že jste oznámení zavřeli. Zůstane tam, dokud nesmažete data prohlížeče. Toto informační oznámení nežádá o souhlas.</p>
+<p>Analytika je ve výchozím nastavení vypnutá. Kontejner Google Tag Manager (GTM-WVHP89Q9), nastavený pro Google Analytics, se načte pouze poté, co zvolíte „Přijmout vše“. Google Analytics pak může nastavit analytické cookies, například <code>_ga</code> a <code>_ga_*</code>, k rozlišení návštěvníků a měření používání webu. Volba „Odmítnout volitelné“ načtení kontejneru zabrání. Volbu můžete později změnit v „Nastavení cookies“ v patičce.</p>
+<p>Vaši volbu ukládáme do místního úložiště prohlížeče pod klíčem <code>funanddrive.analyticsConsent.v1</code> s hodnotou <code>granted</code> nebo <code>denied</code>; nejde o cookie a hodnota zůstane do vymazání dat prohlížeče. Před souhlasem se nenastavují žádné volitelné analytické cookies.</p>
 <p>Fotografie a videa se načítají přímo z Unsplash a Pexels, které získají vaši IP adresu a mohou používat vlastní technologie podle svých zásad.</p>
 </article>
     </main>
@@ -92,15 +101,21 @@
                 <p><a href="privacy.html?lang=en" data-legal="privacy.html" class="underline hover:text-white" data-k="linkPrivacy">Privacy &amp; Cookies</a></p>
                 <p><a href="terms.html?lang=en" data-legal="terms.html" class="underline hover:text-white" data-k="linkTerms">Terms &amp; Conditions</a></p>
                 <p><a href="terms.html?lang=en#provider" data-legal="terms.html" data-legal-hash="#provider" class="underline hover:text-white" data-k="linkCompany">Company details</a></p>
+                <p><button type="button" class="cookie-settings-button" data-cookie-settings aria-controls="cookieConsentBanner" aria-expanded="false" data-k="cookieSettings">Cookie settings</button></p>
                 <p>&copy; <span id="yearSpan"></span> FUN and Drive. <span data-k="footerRights">All rights reserved.</span></p>
             </div>
         </div>
     </footer>
-    <aside id="privacyNotice" class="privacy-notice" role="region" aria-live="polite" aria-labelledby="privacyNoticeText" hidden>
-        <p id="privacyNoticeText" data-k="privacyNoticeText">Privacy notice: we use the details you send only to handle your ride request. We use no advertising or analytics cookies. Photos and videos load from Unsplash and Pexels, which receive your IP address.</p>
-        <div class="privacy-notice-actions">
-            <a href="privacy.html?lang=en" data-legal="privacy.html" data-k="privacyNoticeLink">Privacy Policy</a>
-            <button type="button" id="privacyNoticeClose" data-k="privacyNoticeOk">OK</button>
+    <aside id="cookieConsentBanner" class="cookie-consent-banner" role="region" aria-live="polite" aria-labelledby="cookieConsentTitle" aria-describedby="cookieConsentDescription" hidden>
+        <div class="cookie-consent-copy">
+            <h2 id="cookieConsentTitle" tabindex="-1" data-k="cookieTitle">Privacy choices</h2>
+            <p id="cookieConsentDescription" data-k="cookieDescription">Google Analytics is optional. If you choose “Accept all,” analytics will run to help us understand how the site is used. It stays off unless you allow it. You can change your choice later in Cookie settings.</p>
+            <a href="privacy.html?lang=en" data-legal="privacy.html" data-k="cookiePrivacyLink">Privacy &amp; Cookies</a>
+            <p id="cookieConsentError" class="cookie-consent-error" role="alert" data-k="cookieError" hidden>Something went wrong. Analytics has not been enabled. You can try again or reject optional cookies.</p>
+        </div>
+        <div class="cookie-consent-actions">
+            <button type="button" class="cookie-consent-accept" data-consent-choice="granted" data-k="cookieAccept">Accept all</button>
+            <button type="button" data-consent-choice="denied" data-k="cookieReject">Reject optional</button>
         </div>
     </aside>
     <script>
@@ -110,34 +125,9 @@
             document.title = 'Ochrana osobních údajů | FUN and Drive';
             document.querySelectorAll('[data-lang]').forEach(el => el.hidden = el.dataset.lang !== 'cs');
             document.querySelectorAll('[data-legal]').forEach(el => el.href = el.dataset.legal + '?lang=cs' + (el.dataset.legalHash || ''));
-            const cs = { footerReg: 'Zapsán v živnostenském rejstříku', linkPrivacy: 'Ochrana osobních údajů a cookies', linkTerms: 'Obchodní podmínky', linkCompany: 'Údaje o provozovateli', footerRights: 'Všechna práva vyhrazena.', privacyNoticeText: 'Ochrana soukromí: údaje, které nám pošlete, používáme jen k vyřízení vaší poptávky. Nepoužíváme reklamní ani analytické cookies. Fotografie a videa se načítají z Unsplash a Pexels, které získají vaši IP adresu.', privacyNoticeLink: 'Zásady ochrany osobních údajů', privacyNoticeOk: 'Rozumím' };
+            const cs = { footerReg: 'Zapsán v živnostenském rejstříku', linkPrivacy: 'Ochrana osobních údajů a cookies', linkTerms: 'Obchodní podmínky', linkCompany: 'Údaje o provozovateli', footerRights: 'Všechna práva vyhrazena.', cookieTitle: 'Nastavení soukromí', cookieDescription: 'Google Analytics je volitelný. Pokud zvolíte „Přijmout vše“, analytika nám pomůže porozumět používání webu. Bez vašeho souhlasu zůstane vypnutá. Volbu můžete později změnit v Nastavení cookies.', cookiePrivacyLink: 'Ochrana osobních údajů a cookies', cookieAccept: 'Přijmout vše', cookieReject: 'Odmítnout volitelné', cookieSettings: 'Nastavení cookies', cookieError: 'Něco se pokazilo. Analytika nebyla povolena. Můžete to zkusit znovu nebo odmítnout volitelné cookies.' };
             document.querySelectorAll('[data-k]').forEach(el => el.textContent = cs[el.dataset.k]);
         }
-    </script>
-    <script>
-        (function () {
-            const notice = document.getElementById('privacyNotice');
-            const closeButton = document.getElementById('privacyNoticeClose');
-            let noticeSeen = false;
-
-            try {
-                window.localStorage.removeItem('funanddrive.analyticsConsent.v1');
-                noticeSeen = window.localStorage.getItem('privacyNoticeSeen') === '1';
-            } catch (error) {
-                console.warn('Unable to access the privacy notice preference.', error);
-            }
-
-            if (noticeSeen) return;
-            notice.hidden = false;
-            closeButton.addEventListener('click', function () {
-                try {
-                    window.localStorage.setItem('privacyNoticeSeen', '1');
-                } catch (error) {
-                    console.warn('Unable to save the privacy notice preference.', error);
-                }
-                notice.hidden = true;
-            });
-        })();
     </script>
 </body>
 </html>
