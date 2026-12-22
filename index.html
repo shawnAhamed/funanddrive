@@ -8,6 +8,8 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <!-- Styles, fonts and icons are hosted on our own domain -->
     <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/consent.css">
+    <script src="assets/consent.js" defer></script>
     <script src="assets/lucide.min.js"></script>
 
     <style>
@@ -756,6 +758,7 @@
             <div class="space-y-2 md:text-right pr-16 md:pr-20">
                 <p><a href="privacy.html?lang=en" data-legal="privacy.html" class="underline hover:text-white" data-i18n="linkPrivacy">Privacy &amp; Cookies</a></p>
                 <p><a href="terms.html?lang=en" data-legal="terms.html" class="underline hover:text-white" data-i18n="linkTerms">Terms &amp; Conditions</a></p>
+                <p><button class="cookie-settings-button" data-cookie-settings>Cookie settings</button></p>
                 <p>&copy; <span id="yearSpan"></span> FUN and Drive. <span data-i18n="footerRights">All rights reserved.</span></p>
             </div>
         </div>
@@ -1040,7 +1043,7 @@
                 if (dict[key]) el.innerHTML = dict[key];
             });
 
-            // Keep the chosen language on the legal pages (no cookies used)
+            // Carry the chosen language to legal pages in the URL.
             document.querySelectorAll('[data-legal]').forEach(el => {
                 el.href = el.getAttribute('data-legal') + '?lang=' + lang;
             });
