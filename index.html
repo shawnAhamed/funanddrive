@@ -286,7 +286,7 @@
                                     </li>
                                 </ul>
 
-                                <button onclick="selectPackage('Classic Drop (500–600 CZK)')" class="w-full py-3.5 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
+                                <button onclick="goToContactForm()" class="w-full py-3.5 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
                                     Select Package
                                 </button>
                             </div>
@@ -332,7 +332,7 @@
                                     </li>
                                 </ul>
 
-                                <button onclick="selectPackage('VIP Party Charter - 5 Hours (2,500–3,200 CZK)')" class="w-full py-4 rounded-xl btn-neon-magenta text-white font-black text-sm tracking-wide uppercase transition-all" data-i18n="selectVipBtn">
+                                <button onclick="goToContactForm()" class="w-full py-4 rounded-xl btn-neon-magenta text-white font-black text-sm tracking-wide uppercase transition-all" data-i18n="selectVipBtn">
                                     Book VIP Charter
                                 </button>
                             </div>
@@ -378,7 +378,7 @@
                                     </li>
                                 </ul>
 
-                                <button onclick="selectPackage('Round-Trip Deal (1,000–1,200 CZK)')" class="w-full py-3.5 rounded-xl bg-neon-violet/25 hover:bg-neon-violet/45 border border-neon-violet/60 text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
+                                <button onclick="goToContactForm()" class="w-full py-3.5 rounded-xl bg-neon-violet/25 hover:bg-neon-violet/45 border border-neon-violet/60 text-white font-bold text-sm transition-all" data-i18n="selectPkgBtn">
                                     Select Package
                                 </button>
                             </div>
@@ -438,7 +438,7 @@
                             <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neon-magenta"></i><span data-i18n="tabClubF1">Direct drop-offs right outside club entrances</span></li>
                             <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neon-magenta"></i><span data-i18n="tabClubF2">Pre-party playlist ready via Bluetooth</span></li>
                         </ul>
-                        <button type="button" onclick="selectPackage('VIP Party Charter - 5 Hours (2,500–3,200 CZK)')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-neon-magenta text-white font-bold text-sm transition-all">
+                        <button type="button" onclick="goToContactForm()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-neon-magenta text-white font-bold text-sm transition-all">
                             <span data-i18n="navBook">Book Ride</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
@@ -460,7 +460,7 @@
                             <li class="flex items-center gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 text-purple-300"></i><span data-i18n="tabBachF1">Complimentary Coke, water &amp; chips combo</span></li>
                             <li class="flex items-center gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 text-purple-300"></i><span data-i18n="tabBachF2">Flexible extra hours (500 CZK / hr)</span></li>
                         </ul>
-                        <button type="button" onclick="selectPackage('Customize Your Own Plan')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all">
+                        <button type="button" onclick="goToContactForm()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all">
                             <span data-i18n="heroCtaPrimary">Customize Your Plan</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
@@ -482,7 +482,7 @@
                             <li class="flex items-center gap-2.5"><i data-lucide="navigation" class="w-4 h-4 text-neon-cyan"></i><span data-i18n="tabDriveF1">Custom stops anywhere inside Brno &amp; surroundings</span></li>
                             <li class="flex items-center gap-2.5"><i data-lucide="music" class="w-4 h-4 text-neon-cyan"></i><span data-i18n="tabDriveF2">Relaxed atmosphere with your own playlist</span></li>
                         </ul>
-                        <button type="button" onclick="selectPackage('Round-Trip Deal (1,000–1,200 CZK)')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all">
+                        <button type="button" onclick="goToContactForm()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-neon-cyan text-white font-bold text-sm transition-all">
                             <span data-i18n="selectPkgBtn">Select Package</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
@@ -685,86 +685,44 @@
                     <div class="lg:col-span-7">
                         <div class="glass-panel rounded-3xl p-6 sm:p-9 border border-neon-magenta/35 shadow-[0_0_50px_rgba(123,44,191,0.22)]">
                             <form id="customBookingForm" class="space-y-5">
-                                <!-- Package / Mode Selection -->
-                                <div>
-                                    <label for="planSelect" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblPlan">Select Package or Custom Plan *</label>
-                                    <select id="planSelect" required class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors">
-                                        <option value="Customize Your Own Plan" data-i18n-opt="optCustom">✨ Customize Your Own Plan (Full Details)</option>
-                                        <option value="Classic Drop (500–600 CZK)" data-i18n-opt="optClassic">Classic Drop (500–600 CZK)</option>
-                                        <option value="Round-Trip Deal (1,000–1,200 CZK)" data-i18n-opt="optRound">Round-Trip Deal (1,000–1,200 CZK)</option>
-                                        <option value="VIP Party Charter - 5 Hours (2,500–3,200 CZK)" data-i18n-opt="optVip" selected>VIP Party Charter — 5 Hours (2,500–3,200 CZK)</option>
-                                    </select>
-                                </div>
-
-                                <!-- Name & Passengers -->
+                                <!-- Contact details -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="custName" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblName">Your Name *</label>
                                         <input type="text" id="custName" required data-i18n-ph="phName" placeholder="e.g., Alex Novak" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan transition-colors">
                                     </div>
                                     <div>
-                                        <label for="custPassengers" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblPassengers">Passengers (1–4) *</label>
-                                        <input type="number" id="custPassengers" min="1" max="4" value="4" required class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-neon-cyan transition-colors">
-                                    </div>
-                                </div>
-
-                                <!-- Phone / WhatsApp & Email -->
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
                                         <label for="custPhone" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblPhone">Phone / WhatsApp *</label>
                                         <input type="tel" id="custPhone" required data-i18n-ph="phPhone" placeholder="+420 ..." class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan transition-colors">
                                     </div>
-                                    <div>
-                                        <label for="custEmail" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblEmail">Your Email *</label>
-                                        <input type="email" id="custEmail" required data-i18n-ph="phEmail" placeholder="you@email.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan transition-colors">
-                                    </div>
                                 </div>
 
-                                <!-- Date & Time -->
                                 <div>
-                                    <label for="custDateTime" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblDate">Date &amp; Time *</label>
-                                    <input type="datetime-local" id="custDateTime" required class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-neon-cyan transition-colors [color-scheme:dark]">
+                                    <label for="custEmail" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblEmail">Your Email *</label>
+                                    <input type="email" id="custEmail" required data-i18n-ph="phEmail" placeholder="you@email.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan transition-colors">
                                 </div>
 
-                                <!-- Pickup & Destination -->
+                                <!-- Pickup and drop-off locations -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="custPickup" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblPickup">Pickup Location *</label>
                                         <input type="text" id="custPickup" required data-i18n-ph="phPickup" placeholder="e.g., Náměstí Svobody, Brno" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-magenta transition-colors">
                                     </div>
                                     <div>
-                                        <label for="custDest" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblDest">Destination / Club</label>
-                                        <input type="text" id="custDest" data-i18n-ph="phDest" placeholder="e.g., Sono Centrum / Fléda" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-magenta transition-colors">
+                                        <label for="custDest" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblDest">Drop-off Location *</label>
+                                        <input type="text" id="custDest" required data-i18n-ph="phDest" placeholder="e.g., Sono Centrum / Fléda" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-magenta transition-colors">
                                     </div>
                                 </div>
 
-                                <!-- Music Vibe & Snacks -->
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label for="custMusic" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblMusic">Preferred Music Vibe</label>
-                                        <input type="text" id="custMusic" data-i18n-ph="phMusic" placeholder="e.g., EDM, Hip-Hop, Chill, Czech Rap" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan transition-colors">
-                                    </div>
-                                    <div>
-                                        <label for="custSnacks" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblSnacks">Snacks / Drinks Request</label>
-                                        <input type="text" id="custSnacks" data-i18n-ph="phSnacks" placeholder="e.g., Coke, Water, Chips combo" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan transition-colors">
-                                    </div>
-                                </div>
-
-                                <!-- Multiple Stops & Custom Notes -->
-                                <div>
-                                    <label for="custNotes" class="block text-sm font-semibold text-gray-200 mb-2" data-i18n="lblNotes">Multiple Custom Stops &amp; Extra Notes</label>
-                                    <textarea id="custNotes" rows="3" data-i18n-ph="phNotes" placeholder="List any extra stops, friend pickups, or special requests..." class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neon-magenta transition-colors resize-none"></textarea>
-                                </div>
-
-                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n="formNotice">This is a non-binding request; no ride is booked until we confirm the final price in writing. We use the details you provide to respond and take steps towards a booking (GDPR Art. 6(1)(b)); required fields are marked *. Choosing Email sends your details through Web3Forms to us; choosing WhatsApp opens WhatsApp with your ride details. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention, transfers and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.</p>
+                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n="formNotice">This is a non-binding enquiry. The form asks only for your name, phone, email and pickup/drop-off locations so we can respond and discuss your requested ride (GDPR Art. 6(1)(b)). The Email option sends your details through Web3Forms to our Gmail inbox; WhatsApp opens a message and sends details to WhatsApp only if you choose to send it. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.</p>
 
                                 <!-- Direct Action Buttons -->
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                                    <button type="button" onclick="sendBooking('whatsapp')" class="w-full py-4 px-5 rounded-xl btn-neon-magenta text-white font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
+                                    <button type="button" onclick="sendContactRequest('whatsapp')" class="w-full py-4 px-5 rounded-xl btn-neon-magenta text-white font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
                                         <i data-lucide="message-circle" class="w-5 h-5"></i>
                                         <span data-i18n="btnSendWa">Send via WhatsApp</span>
                                     </button>
-                                    <button type="button" onclick="sendBooking('email')" class="w-full py-4 px-5 rounded-xl btn-neon-cyan text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
+                                    <button type="button" onclick="sendContactRequest('email')" class="w-full py-4 px-5 rounded-xl btn-neon-cyan text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
                                         <i data-lucide="mail" class="w-5 h-5 text-neon-cyan"></i>
                                         <span data-i18n="btnSendEmail">Send via Email</span>
                                     </button>
@@ -824,12 +782,12 @@
                 navPackages: "Packages",
                 navGallery: "Vibe Gallery",
                 navAddons: "Add-ons & Rules",
-                navCustom: "Custom Plan",
-                navBook: "Book Ride",
+                navCustom: "Contact",
+                navBook: "Contact",
                 heroBadge: "Brno Weekend Party & Private Ride Service",
                 heroTagline: "Turn Every Night Out Into a VIP Experience",
                 heroDesc: "Private weekend club pickups with the price agreed before you ride. 5-hour party charters, custom stops around Brno, your Bluetooth music, plus Coke & Chips included with the VIP Charter.",
-                heroCtaPrimary: "Customize Your Plan",
+                heroCtaPrimary: "Ask about a ride",
                 heroCtaSecondary: "Explore 3D Packages",
                 feat1: "Pre-Booked Pickup",
                 feat2: "Custom Extra Stops",
@@ -862,8 +820,8 @@
                 pkg3F2: "Unlimited add-on stops inside Brno",
                 pkg3F3: "FREE Coke, Water & Chips combo",
                 pkg3F4: "Full Bluetooth / AUX music control",
-                selectPkgBtn: "Select Package",
-                selectVipBtn: "Book VIP Charter",
+                selectPkgBtn: "Ask about a ride",
+                selectVipBtn: "Ask about the VIP ride",
                 galEyebrow: "Brno Nightlife & Drive",
                 galTitle: "Feel The Weekend Vibe",
                 galSubtitle: "Club lights, late-night city cruising, and unforgettable memories with your crew in Brno.",
@@ -910,58 +868,44 @@
                 add6Title: "Cleaning Fee",
                 add6Desc: "Applies if interior deep cleaning is needed due to spills or sickness.",
                 bookEyebrow: "Direct Confirmation",
-                bookTitle: "Customize Your Own Plan",
-                bookDesc: "Pick a ready package or design your exact dream night—multiple stops, custom playlist vibe, snacks, and timing. We reply directly via WhatsApp & Email to confirm your ride!",
+                bookTitle: "Ask about a ride",
+                bookDesc: "Leave your contact details and pickup and drop-off locations. We’ll get in touch to discuss your ride.",
                 replyNotice: "We reply fast on both <strong class='text-neon-cyan'>WhatsApp</strong> and <strong class='text-neon-magenta'>Email</strong> to confirm exact pricing & driver availability.",
                 contactWaLabel: "WhatsApp / Phone",
                 contactEmailLabel: "Email",
-                lblPlan: "Select Package or Custom Plan *",
-                optCustom: "✨ Customize Your Own Plan (Full Details)",
-                optClassic: "Classic Drop (500–600 CZK)",
-                optRound: "Round-Trip Deal (1,000–1,200 CZK)",
-                optVip: "VIP Party Charter — 5 Hours (2,500–3,200 CZK)",
                 lblName: "Your Name *",
                 phName: "e.g., Alex Novak",
-                lblPassengers: "Passengers (1–4) *",
                 lblPhone: "Phone / WhatsApp *",
                 phPhone: "+420 ...",
                 lblEmail: "Your Email *",
                 phEmail: "you@email.com",
-                lblDate: "Date & Time *",
                 lblPickup: "Pickup Location *",
                 phPickup: "e.g., Náměstí Svobody, Brno",
-                lblDest: "Destination / Club",
+                lblDest: "Drop-off Location *",
                 phDest: "e.g., Sono Centrum / Fléda",
-                lblMusic: "Preferred Music Vibe",
-                phMusic: "e.g., EDM, Hip-Hop, Chill, Czech Rap",
-                lblSnacks: "Snacks / Drinks Request",
-                phSnacks: "e.g., Coke, Water, Chips combo",
-                lblNotes: "Multiple Custom Stops & Extra Notes",
-                phNotes: "List any extra stops, friend pickups, or special requests...",
                 btnSendWa: "Send via WhatsApp",
                 btnSendEmail: "Send via Email",
                 footerLoc: "Brno, Czech Republic",
                 footerRights: "All rights reserved.",
-                formNotice: "This is a non-binding request; no ride is booked until we confirm the final price in writing. We use the details you provide to respond and take steps towards a booking (GDPR Art. 6(1)(b)); required fields are marked *. Choosing Email sends your details through Web3Forms to us; choosing WhatsApp opens WhatsApp with your ride details. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention, transfers and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.",
-                errPassengers: "We can take 1 to 4 passengers. Please adjust the number.",
+                formNotice: "This is a non-binding enquiry. The form asks only for your name, phone, email and pickup/drop-off locations so we can respond and discuss your requested ride (GDPR Art. 6(1)(b)). Email sends your details through Web3Forms to our Gmail inbox; if that fails, it opens your email app with the same details. WhatsApp opens a message containing your details and transmits them to WhatsApp/Meta to create the draft; you decide whether to send it to us. See our <a href='privacy.html?lang=en' class='text-neon-cyan underline'>Privacy Policy</a> for recipients, retention and your rights, and our <a href='terms.html?lang=en' class='text-neon-cyan underline'>Terms</a>.",
                 linkPrivacy: "Privacy & Cookies",
                 linkTerms: "Terms & Conditions",
                 footerReg: "Registered in the Czech Trade Licensing Register",
-                errFill: "Please fill in your Name, Phone/WhatsApp, Email, Date & Time, and Pickup Location first.",
-                okSentWa: "Opening WhatsApp with your full ride plan! We will reply shortly to confirm.",
-                okSentEmail: "Opening your Email app with your full ride plan! We will reply shortly to confirm."
+                errFill: "Please fill in your name, phone, email, pickup location and drop-off location.",
+                okSentWa: "Opening WhatsApp with your contact details and route. Send the message to contact us.",
+                okSentEmail: "Sending your contact request by email. We will reply shortly."
             },
             cs: {
                 navSub: "Noční Brno",
                 navPackages: "Balíčky",
                 navGallery: "Galerie",
                 navAddons: "Doplňky a pravidla",
-                navCustom: "Vlastní plán",
-                navBook: "Rezervovat",
+                navCustom: "Kontakt",
+                navBook: "Kontakt",
                 heroBadge: "Víkendová párty a soukromá přeprava v Brně",
                 heroTagline: "Proměňte každou noc v VIP zážitek",
                 heroDesc: "Soukromé víkendové odvozy do klubů s cenou domluvenou předem. 5hodinový párty charter, zastávky po Brně podle vás, vaše hudba přes Bluetooth a ve VIP Charteru Cola s chipsy v ceně.",
-                heroCtaPrimary: "Sestavit vlastní plán",
+                heroCtaPrimary: "Poptat jízdu",
                 heroCtaSecondary: "Prohlédnout 3D balíčky",
                 feat1: "Vyzvednutí na objednávku",
                 feat2: "Zastávky navíc",
@@ -994,8 +938,8 @@
                 pkg3F2: "Neomezené zastávky po Brně",
                 pkg3F3: "Cola, voda a chipsy ZDARMA",
                 pkg3F4: "Ovládání hudby přes Bluetooth / AUX",
-                selectPkgBtn: "Vybrat balíček",
-                selectVipBtn: "Rezervovat VIP",
+                selectPkgBtn: "Poptat jízdu",
+                selectVipBtn: "Poptat VIP jízdu",
                 galEyebrow: "Noční Brno a jízda",
                 galTitle: "Zažijte víkendovou atmosféru",
                 galSubtitle: "Neonové kluby, noční jízda městem a nezapomenutelné chvíle s partou v Brně.",
@@ -1042,46 +986,32 @@
                 add6Title: "Poplatek za čištění",
                 add6Desc: "Platí při nutnosti hloubkového čištění interiéru (rozlití, nevolnost).",
                 bookEyebrow: "Přímé potvrzení",
-                bookTitle: "Sestavte si vlastní plán",
-                bookDesc: "Vyberte si hotový balíček nebo si naplánujte noc přesně podle sebe – více zastávek, hudba, občerstvení i čas. Odpovíme vám přímo přes WhatsApp a e-mail!",
+                bookTitle: "Poptat jízdu",
+                bookDesc: "Zanechte nám kontaktní údaje a místo vyzvednutí i cíle. Ozveme se vám a domluvíme podrobnosti jízdy.",
                 replyNotice: "Odpovídáme rychle přes <strong class='text-neon-cyan'>WhatsApp</strong> i <strong class='text-neon-magenta'>e-mail</strong> s potvrzením přesné ceny a dostupnosti.",
                 contactWaLabel: "WhatsApp / Telefon",
                 contactEmailLabel: "E-mail",
-                lblPlan: "Vyberte balíček nebo vlastní plán *",
-                optCustom: "✨ Vlastní plán (úplné detaily)",
-                optClassic: "Classic Drop (500–600 Kč)",
-                optRound: "Round-Trip Deal (1 000–1 200 Kč)",
-                optVip: "VIP Party Charter — 5 hodin (2 500–3 200 Kč)",
                 lblName: "Vaše jméno *",
                 phName: "např. Jan Novák",
-                lblPassengers: "Počet osob (1–4) *",
                 lblPhone: "Telefon / WhatsApp *",
                 phPhone: "+420 ...",
                 lblEmail: "Váš e-mail *",
                 phEmail: "vas@email.cz",
-                lblDate: "Datum a čas *",
                 lblPickup: "Místo vyzvednutí *",
                 phPickup: "např. Náměstí Svobody, Brno",
-                lblDest: "Cíl / Klub",
+                lblDest: "Místo cíle *",
                 phDest: "např. Sono Centrum / Fléda",
-                lblMusic: "Preferovaný styl hudby",
-                phMusic: "např. EDM, Hip-Hop, Chill, CZ Rap",
-                lblSnacks: "Přání na občerstvení",
-                phSnacks: "např. Cola, voda, chipsy kombo",
-                lblNotes: "Další zastávky a poznámky",
-                phNotes: "Napište další zastávky, vyzvednutí přátel nebo speciální přání...",
                 btnSendWa: "Odeslat přes WhatsApp",
                 btnSendEmail: "Odeslat e-mailem",
                 footerLoc: "Brno, Česká republika",
                 footerRights: "Všechna práva vyhrazena.",
-                formNotice: "Toto je nezávazná poptávka; jízda je objednána až poté, co vám písemně potvrdíme konečnou cenu. Údaje použijeme k odpovědi a k přípravě objednávky (čl. 6 odst. 1 písm. b) GDPR); povinná pole jsou označena *. Při výběru e-mailu se vaše údaje odešlou přes Web3Forms nám; výběr WhatsAppu otevře WhatsApp s údaji o jízdě. V <a href='privacy.html?lang=cs' class='text-neon-cyan underline'>zásadách ochrany osobních údajů</a> najdete příjemce, dobu uchování, předávání údajů a svá práva; viz také <a href='terms.html?lang=cs' class='text-neon-cyan underline'>obchodní podmínky</a>.",
-                errPassengers: "Vezeme 1 až 4 cestující. Upravte prosím počet osob.",
+                formNotice: "Jde o nezávaznou poptávku. Formulář vyžaduje pouze jméno, telefon, e-mail a místa vyzvednutí a cíle, abychom vám mohli odpovědět a domluvit jízdu (čl. 6 odst. 1 písm. b) GDPR). E-mail odešle údaje přes Web3Forms do naší schránky Gmail; pokud se to nepodaří, otevře se e-mailová aplikace se stejnými údaji. WhatsApp otevře zprávu s vašimi údaji a předá je službě WhatsApp/Meta pro vytvoření konceptu; sami se rozhodnete, zda nám zprávu odešlete. Příjemce, dobu uchování a svá práva najdete v <a href='privacy.html?lang=cs' class='text-neon-cyan underline'>zásadách ochrany osobních údajů</a>; viz také <a href='terms.html?lang=cs' class='text-neon-cyan underline'>obchodní podmínky</a>.",
                 linkPrivacy: "Ochrana osobních údajů a cookies",
                 linkTerms: "Obchodní podmínky",
                 footerReg: "Zapsán v živnostenském rejstříku",
-                errFill: "Vyplňte prosím jméno, telefon/WhatsApp, e-mail, datum/čas a místo vyzvednutí.",
-                okSentWa: "Otevíráme WhatsApp s vaším kompletním plánem! Brzy se ozveme s potvrzením.",
-                okSentEmail: "Otevíráme e-mailového klienta s vaším plánem! Brzy se ozveme s potvrzením."
+                errFill: "Vyplňte prosím jméno, telefon, e-mail, místo vyzvednutí a místo cíle.",
+                okSentWa: "Otevíráme WhatsApp s vašimi kontaktními údaji a trasou. Zprávu odešlete klepnutím na tlačítko Odeslat.",
+                okSentEmail: "Odesíláme vaši kontaktní poptávku e-mailem. Brzy odpovíme."
             }
         };
 
@@ -1152,9 +1082,7 @@
         // ============================================================
         // 3. PACKAGE SELECTION & AUTO-SCROLL TO FORM
         // ============================================================
-        function selectPackage(pkgValue) {
-            const select = document.getElementById('planSelect');
-            if (select) select.value = pkgValue;
+        function goToContactForm() {
             document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
             setTimeout(() => document.getElementById('custName').focus(), 600);
         }
@@ -1162,64 +1090,35 @@
         // ============================================================
         // 4. DIRECT BOOKING (WHATSAPP & EMAIL)
         // ============================================================
-        function sendBooking(method) {
+        function sendContactRequest(method) {
             const dict = translations[currentLang];
+            const form = document.getElementById('customBookingForm');
             const feedback = document.getElementById('formFeedback');
             const feedbackText = document.getElementById('formFeedbackText');
 
-            const plan = document.getElementById('planSelect').value;
             const name = document.getElementById('custName').value.trim();
-            const passengers = document.getElementById('custPassengers').value;
             const phone = document.getElementById('custPhone').value.trim();
             const email = document.getElementById('custEmail').value.trim();
-            const dateRaw = document.getElementById('custDateTime').value;
             const pickup = document.getElementById('custPickup').value.trim();
-            const dest = document.getElementById('custDest').value.trim() || '-';
-            const music = document.getElementById('custMusic').value.trim() || '-';
-            const snacks = document.getElementById('custSnacks').value.trim() || '-';
-            const notes = document.getElementById('custNotes').value.trim() || '-';
+            const dest = document.getElementById('custDest').value.trim();
 
-            if (!name || !phone || !email || !dateRaw || !pickup) {
+            if (!form.reportValidity()) return;
+
+            if (!name || !phone || !email || !pickup || !dest) {
                 feedback.classList.remove('hidden');
                 feedbackText.textContent = dict.errFill;
                 return;
             }
 
-            const passengerCount = Number(passengers);
-            if (!Number.isInteger(passengerCount) || passengerCount < 1 || passengerCount > 4) {
-                feedback.classList.remove('hidden');
-                feedbackText.textContent = dict.errPassengers;
-                return;
-            }
-
-            let formattedDate = dateRaw;
-            try {
-                const d = new Date(dateRaw);
-                if (!isNaN(d.getTime())) {
-                    formattedDate = d.toLocaleString(currentLang === 'cs' ? 'cs-CZ' : 'en-GB', {
-                        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
-                        hour: '2-digit', minute: '2-digit'
-                    });
-                }
-            } catch (err) {
-                // Ignore date formatting error and keep raw string
-            }
-
-            const msg = "FUN and Drive Brno — Booking Request\n\n" +
-                        "Plan: " + plan + "\n" +
+            const msg = "FUN and Drive Brno — Ride Enquiry\n\n" +
                         "Name: " + name + "\n" +
-                        "Passengers: " + passengers + "\n" +
                         "Phone/WhatsApp: " + phone + "\n" +
                         "Email: " + email + "\n" +
-                        "Date & Time: " + formattedDate + "\n" +
                         "Pickup: " + pickup + "\n" +
-                        "Destination/Club: " + dest + "\n" +
-                        "Music Vibe: " + music + "\n" +
-                        "Snacks/Drinks: " + snacks + "\n" +
-                        "Extra Stops / Notes: " + notes;
+                        "Drop-off: " + dest;
 
             const encoded = encodeURIComponent(msg);
-            const subject = encodeURIComponent("FUN and Drive Brno - " + plan + " (" + name + ")");
+            const subject = encodeURIComponent("FUN and Drive Brno - Ride Enquiry");
 
             feedback.classList.remove('hidden');
             if (method === 'whatsapp') {
@@ -1227,9 +1126,8 @@
                 window.open("https://wa.me/420733645003?text=" + encoded, '_blank', 'noopener,noreferrer');
             } else {
                 feedbackText.textContent = currentLang === 'cs'
-                    ? 'Odesíláme rezervaci na fun.drive.cz@gmail.com...'
-                    : 'Sending your booking request to fun.drive.cz@gmail.com...';
-                // Submit via Web3Forms to fun.drive.cz@gmail.com with mailto fallback
+                    ? 'Odesíláme poptávku na fun.drive.cz@gmail.com...'
+                    : 'Sending your enquiry to fun.drive.cz@gmail.com...';
                 fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     headers: {
@@ -1238,27 +1136,21 @@
                     },
                     body: JSON.stringify({
                         access_key: '2e5e3133-3269-49a6-9deb-ce03abea3885',
-                        subject: "FUN and Drive Brno - " + plan + " (" + name + ")",
+                        subject: "FUN and Drive Brno - Ride Enquiry",
                         from_name: "FUN and Drive Website",
                         replyto: email,
-                        Plan: plan,
                         Name: name,
-                        Passengers: passengers,
                         Phone_WhatsApp: phone,
                         Email: email,
-                        Date_Time: formattedDate,
                         Pickup: pickup,
-                        Destination_Club: dest,
-                        Music_Vibe: music,
-                        Snacks_Drinks: snacks,
-                        Extra_Stops_Notes: notes
+                        Dropoff: dest
                     })
                 }).then(function(response) {
                     return response.json().then(function(data) {
                         if (!response.ok || !data.success) throw new Error(data.message || 'Web3Forms failed');
                         feedbackText.textContent = currentLang === 'cs'
-                            ? 'Vaše rezervace byla úspěšně odeslána na fun.drive.cz@gmail.com! Brzy se ozveme.'
-                            : 'Your booking request was sent directly to fun.drive.cz@gmail.com! We will reply shortly.';
+                            ? 'Vaše poptávka byla úspěšně odeslána na fun.drive.cz@gmail.com! Brzy se ozveme.'
+                            : 'Your enquiry was sent to fun.drive.cz@gmail.com. We will reply shortly.';
                     });
                 }).catch(function() {
                     feedbackText.textContent = dict.okSentEmail;
